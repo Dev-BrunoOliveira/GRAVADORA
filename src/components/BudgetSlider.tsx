@@ -9,8 +9,8 @@ export const BudgetSlider: React.FC = () => {
       return {
         title: 'Pack Reels & Redes Sociais',
         deliverables: [
-          '3 a 5 Vídeos Curtos (9:16) em 4K 60fps',
-          'Edição Dinâmica para Instagram & TikTok',
+          '3 a 4 Vídeos Curtos (9:16) em 4K 60fps',
+          'Edição Dinâmica para Redes Sociais',
           'Color Grading Esportivo Básico',
           'Entrega em até 3 dias úteis'
         ],
