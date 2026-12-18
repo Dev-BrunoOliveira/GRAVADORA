@@ -1,16 +1,22 @@
 import React, { useState, useEffect } from 'react';
-import { Menu, X } from 'lucide-react';
 
 export const Header: React.FC = () => {
   const [scrolled, setScrolled] = useState(false);
-  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [menuOpen, setMenuOpen] = useState(false);
 
   useEffect(() => {
     const handleScroll = () => {
       setScrolled(window.scrollY > 20);
     };
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setMenuOpen(false);
+    };
     window.addEventListener('scroll', handleScroll);
-    return () => window.removeEventListener('scroll', handleScroll);
+    window.addEventListener('keydown', handleKeyDown);
+    return () => {
+      window.removeEventListener('scroll', handleScroll);
+      window.removeEventListener('keydown', handleKeyDown);
+    };
   }, []);
 
   return (
@@ -21,124 +27,202 @@ export const Header: React.FC = () => {
         left: 0,
         right: 0,
         zIndex: 100,
-        transition: 'all 0.3s ease',
-        padding: scrolled ? '12px 0' : '18px 0',
-        backgroundColor: scrolled ? 'var(--bg-card)' : 'transparent',
-        backdropFilter: scrolled ? 'blur(20px)' : 'none',
-        borderBottom: scrolled ? '1px solid var(--border-subtle)' : '1px solid transparent'
+        transition: 'background-color 0.25s ease, border-color 0.25s ease',
+        padding: '14px 0',
+        backgroundColor: scrolled || menuOpen ? 'rgba(12, 16, 20, 0.94)' : 'rgba(12, 16, 20, 0.58)',
+        backdropFilter: 'blur(14px)',
+        WebkitBackdropFilter: 'blur(14px)',
+        borderBottom: '1px solid var(--border-subtle)',
       }}
     >
-      <div className="container" style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
-        
-        {/* LOGO */}
-        <a href="#" style={{ display: 'flex', alignItems: 'center', gap: '14px', textDecoration: 'none' }}>
+      <div className="container" style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '20px' }}>
+        {/* LEFT: BRAND & TECHNICAL META */}
+        <a href="#" onClick={() => setMenuOpen(false)} style={{ display: 'flex', alignItems: 'center', gap: '12px', textDecoration: 'none' }}>
           <img
             src="/logo.jpg"
             alt="GoudContent Logo Emblem"
             style={{
-              height: '44px',
-              width: 'auto',
-              objectFit: 'contain',
-              borderRadius: '8px',
-              border: '1px solid rgba(255, 255, 255, 0.1)',
-              transition: 'transform 0.3s ease'
+              height: '36px',
+              width: '36px',
+              objectFit: 'cover',
+              borderRadius: '2px',
+              border: '1px solid var(--border-subtle)',
             }}
-            onMouseEnter={(e) => e.currentTarget.style.transform = 'scale(1.05)'}
-            onMouseLeave={(e) => e.currentTarget.style.transform = 'scale(1.0)'}
           />
           <div>
             <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-              <span className="font-display" style={{ fontSize: '1.45rem', fontWeight: 900, letterSpacing: '1px', color: 'var(--text-main)' }}>
-                GOUD<span style={{ color: 'var(--accent-yellow)' }}>CONTENT</span>
+              <span
+                className="font-display"
+                style={{
+                  fontSize: '0.98rem',
+                  fontWeight: 700,
+                  letterSpacing: '0.1em',
+                  textTransform: 'uppercase',
+                  color: 'var(--text-main)',
+                }}
+              >
+                GOUD<span style={{ color: 'var(--accent-sand)' }}>CONTENT</span>
               </span>
               <span
                 className="animate-rec"
                 style={{
-                  width: '9px',
-                  height: '9px',
+                  width: '6px',
+                  height: '6px',
                   borderRadius: '50%',
-                  backgroundColor: 'var(--accent-orange)',
-                  display: 'inline-block'
+                  backgroundColor: 'var(--accent-copper)',
+                  display: 'inline-block',
                 }}
                 title="REC ACTIVE"
               />
             </div>
-            <span style={{ fontSize: '0.68rem', letterSpacing: '2.5px', textTransform: 'uppercase', color: 'var(--text-muted)', display: 'block', marginTop: '-2px' }}>
-              PRODUTORA AUDIOVISUAL
+            <span
+              className="font-display"
+              style={{
+                fontSize: '0.62rem',
+                letterSpacing: '0.2em',
+                textTransform: 'uppercase',
+                color: 'var(--text-dim)',
+                display: 'block',
+              }}
+            >
+              SP · BR — PRODUTORA AUDIOVISUAL
             </span>
           </div>
         </a>
 
-        {/* DESKTOP NAV */}
-        <nav style={{ display: 'flex', alignItems: 'center', gap: '36px' }} className="desktop-only">
-          <a href="#cases" style={navLinkStyle}>Cases</a>
-          <a href="#contato" style={navLinkStyle}>Contato</a>
-        </nav>
+        {/* RIGHT: INSTAGRAM + MENU+ TRIGGER (DESKTOP & MOBILE) */}
+        <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
+          <a
+            href="https://www.instagram.com/goudcontent/"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Instagram da GoudContent"
+            title="@goudcontent no Instagram"
+            className="header-icon-btn"
+            style={{
+              width: '34px',
+              height: '34px',
+              border: '1px solid var(--border-subtle)',
+              color: 'var(--text-main)',
+              display: 'inline-flex',
+              alignItems: 'center',
+              justifyContent: 'center',
+              textDecoration: 'none',
+              transition: 'all 0.2s ease',
+            }}
+          >
+            <svg
+              width="16"
+              height="16"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="1.9"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              aria-hidden="true"
+            >
+              <rect width="20" height="20" x="2" y="2" rx="5" ry="5" />
+              <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
+              <line x1="17.5" x2="17.51" y1="6.5" y2="6.5" />
+            </svg>
+          </a>
 
-        {/* MOBILE TOGGLE BUTTON */}
-        <button
-          onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-          style={{
-            background: 'none',
-            border: 'none',
-            color: 'var(--text-main)',
-            cursor: 'pointer',
-            display: 'none',
-            padding: '8px'
-          }}
-          className="mobile-toggle"
-        >
-          {mobileMenuOpen ? <X style={{ width: '28px', height: '28px' }} /> : <Menu style={{ width: '28px', height: '28px' }} />}
-        </button>
+          <button
+            onClick={() => setMenuOpen((prev) => !prev)}
+            aria-expanded={menuOpen}
+            aria-label={menuOpen ? 'Fechar menu' : 'Abrir menu'}
+            className="font-display menu-trigger-btn"
+            style={{
+              height: '34px',
+              background: menuOpen ? 'var(--accent-sand)' : 'transparent',
+              border: '1px solid',
+              borderColor: menuOpen ? 'var(--accent-sand)' : 'var(--border-subtle)',
+              color: menuOpen ? '#0c1014' : 'var(--text-main)',
+              cursor: 'pointer',
+              display: 'inline-flex',
+              alignItems: 'center',
+              padding: '0 16px',
+              fontSize: '0.72rem',
+              fontWeight: 700,
+              letterSpacing: '0.16em',
+              textTransform: 'uppercase',
+              transition: 'all 0.2s ease',
+            }}
+          >
+            {menuOpen ? 'FECHAR —' : 'MENU +'}
+          </button>
+        </div>
       </div>
 
-      {/* MOBILE MENU DROPDOWN */}
-      {mobileMenuOpen && (
+      {/* UNIFIED EDITORIAL MENU DROPDOWN */}
+      {menuOpen && (
         <div
           style={{
             position: 'absolute',
             top: '100%',
             left: 0,
             right: 0,
-            backgroundColor: 'var(--bg-card)',
-            backdropFilter: 'blur(24px)',
+            backgroundColor: 'var(--bg-primary)',
             borderBottom: '1px solid var(--border-subtle)',
-            padding: '24px',
-            display: 'flex',
-            flexDirection: 'column',
-            gap: '18px'
+            padding: '24px 0 36px',
           }}
         >
-          <a href="#cases" onClick={() => setMobileMenuOpen(false)} style={mobileNavLinkStyle}>Cases</a>
-          <a href="#contato" onClick={() => setMobileMenuOpen(false)} style={mobileNavLinkStyle}>Contato & WhatsApp</a>
+          <div className="container" style={{ display: 'flex', flexDirection: 'column', gap: '4px' }}>
+            <a href="#cases" onClick={() => setMenuOpen(false)} className="menu-drawer-link" style={menuLinkStyle}>
+              <span style={{ color: 'var(--accent-sand)', fontSize: '0.78rem', letterSpacing: '0.16em', marginRight: '18px' }}>01</span>
+              <span>Cases</span>
+            </a>
+            <a href="#equipe" onClick={() => setMenuOpen(false)} className="menu-drawer-link" style={menuLinkStyle}>
+              <span style={{ color: 'var(--accent-sand)', fontSize: '0.78rem', letterSpacing: '0.16em', marginRight: '18px' }}>02</span>
+              <span>Equipe</span>
+            </a>
+            <a href="#contato" onClick={() => setMenuOpen(false)} className="menu-drawer-link" style={menuLinkStyle}>
+              <span style={{ color: 'var(--accent-sand)', fontSize: '0.78rem', letterSpacing: '0.16em', marginRight: '18px' }}>03</span>
+              <span>Contato</span>
+            </a>
+
+            <div style={{ paddingTop: '22px' }}>
+              <a
+                href="#contato"
+                onClick={() => setMenuOpen(false)}
+                className="btn-primary"
+                style={{ width: 'auto' }}
+              >
+                Fale com a gente →
+              </a>
+            </div>
+          </div>
         </div>
       )}
 
       <style>{`
-        @media (max-width: 868px) {
-          .desktop-only { display: none !important; }
-          .mobile-toggle { display: block !important; }
+        .header-icon-btn:hover {
+          border-color: var(--accent-gold) !important;
+          color: var(--accent-gold) !important;
+        }
+        .menu-trigger-btn:hover {
+          border-color: var(--accent-sand) !important;
+        }
+        .menu-drawer-link:hover {
+          color: var(--accent-sand) !important;
         }
       `}</style>
     </header>
   );
 };
 
-const navLinkStyle: React.CSSProperties = {
-  color: 'var(--text-muted)',
-  textDecoration: 'none',
-  fontSize: '0.9rem',
-  fontWeight: 600,
-  letterSpacing: '0.5px',
-  transition: 'color 0.2s ease',
-  fontFamily: 'var(--font-display)'
-};
-
-const mobileNavLinkStyle: React.CSSProperties = {
+const menuLinkStyle: React.CSSProperties = {
   color: 'var(--text-main)',
   textDecoration: 'none',
-  fontSize: '1.1rem',
+  fontSize: 'clamp(1.6rem, 3.2vw, 2.4rem)',
   fontWeight: 700,
-  padding: '8px 0',
-  borderBottom: '1px solid var(--border-subtle)'
+  textTransform: 'uppercase',
+  letterSpacing: '-0.02em',
+  fontFamily: 'var(--font-editorial)',
+  padding: '16px 0',
+  borderBottom: '1px solid var(--border-subtle)',
+  display: 'flex',
+  alignItems: 'center',
+  transition: 'color 0.2s ease',
 };

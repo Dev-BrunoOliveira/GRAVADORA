@@ -2,145 +2,196 @@ import React from "react";
 import { AGENCY_METRICS } from "../data/gearData";
 
 export const MetricsMarquee: React.FC = () => {
-  const marqueeItems = [
-    "CONTEÚDO ESTRATÉGICO",
-    "MARCAS DE PERFORMANCE",
-    "EVENTOS PRIVADOS",
-    "FPV AERIAL TRACKING",
-    "REAL TIME",
-    "STORY MAKER",
-    "PROFISSIONAIS QUALIFICADOS",
-    "EQUIPAMENTOS DE PONTA",
-  ];
-
   return (
     <section
+      id="manifesto"
       style={{
         backgroundColor: "var(--bg-primary)",
         overflow: "hidden",
-        padding: "40px 0",
+        padding: "100px 0 90px",
+        borderBottom: "1px solid var(--border-subtle)",
       }}
     >
-      {/* INFINITE MARQUEE TICKER */}
-      <div
-        style={{
-          background: "linear-gradient(90deg, #FFC700 0%, #FF4500 100%)",
-          padding: "16px 0",
-          transform: "rotate(-1deg)",
-          margin: "20px 0 60px 0",
-        }}
-      >
-        <div
-          className="animate-marquee"
-          style={{
-            whiteSpace: "nowrap",
-            display: "flex",
-            alignItems: "center",
-          }}
-        >
-          {[...marqueeItems, ...marqueeItems].map((item, index) => (
+      {/* EDITORIAL STATEMENT (sand.black sesh-02 style) */}
+      <div className="container" style={{ marginBottom: "64px" }}>
+        <div className="manifesto-layout">
+          <div>
             <span
-              key={index}
               className="font-display"
               style={{
-                fontSize: "1.25rem",
-                fontWeight: 900,
-                color: "#000000",
-                marginRight: "48px",
-                letterSpacing: "2px",
-                display: "inline-flex",
-                alignItems: "center",
-                gap: "16px",
+                display: "block",
+                fontSize: "0.7rem",
+                fontWeight: 700,
+                letterSpacing: "0.2em",
+                textTransform: "uppercase",
+                color: "var(--accent-sand)",
+                marginBottom: "16px",
               }}
             >
-              <span>⚡</span> {item}
+              DOIS TERRITÓRIOS · UM PADRÃO
             </span>
-          ))}
+            <h2
+              className="font-editorial"
+              style={{
+                fontSize: "clamp(1.75rem, 3.6vw, 3.1rem)",
+                fontWeight: 700,
+                lineHeight: 1.08,
+                letterSpacing: "-0.025em",
+                textTransform: "uppercase",
+                color: "var(--text-main)",
+              }}
+            >
+              NUNCA SEPARAMOS O VÍDEO BONITO DO VÍDEO QUE{" "}
+              <span style={{ color: "var(--accent-sand)" }}>PERFORMA.</span>
+            </h2>
+          </div>
+
+          <div
+            style={{
+              display: "flex",
+              flexDirection: "column",
+              justifyContent: "flex-end",
+              gap: "16px",
+            }}
+          >
+            <p
+              className="font-script"
+              style={{
+                fontSize: "1.9rem",
+                color: "var(--accent-sand)",
+                lineHeight: 1.05,
+              }}
+            >
+              experiências ao vivo &amp; campanhas digitais.
+            </p>
+            <p
+              style={{
+                color: "var(--text-muted)",
+                fontSize: "0.96rem",
+                lineHeight: 1.65,
+              }}
+            >
+              Da intensidade das pistas e festivais aos filmes estratégicos para grandes marcas — operamos com agilidade de set, direção precisa e entrega imediata em real time.
+            </p>
+          </div>
         </div>
       </div>
 
-      {}
+      {/* ARCHITECTURAL HAIRLINE METRICS GRID (sand.black sesh-10 style) */}
       <div className="container">
         <div className="metrics-grid">
           {AGENCY_METRICS.map((metric, idx) => (
             <div
               key={idx}
-              className="glass-panel metric-card"
+              className="metric-card"
               style={{
+                backgroundColor: "var(--bg-surface)",
                 padding: "32px 24px",
-                position: "relative",
-                overflow: "hidden",
-                borderRadius: "var(--radius-lg)",
+                display: "flex",
+                flexDirection: "column",
+                justifyContent: "space-between",
+                gap: "20px",
               }}
             >
               <div
                 style={{
-                  position: "absolute",
-                  top: "-20px",
-                  right: "-20px",
-                  width: "90px",
-                  height: "90px",
-                  borderRadius: "50%",
-                  background:
-                    idx % 2 === 0
-                      ? "rgba(255, 199, 0, 0.08)"
-                      : "rgba(255, 69, 0, 0.08)",
-                  filter: "blur(20px)",
-                }}
-              />
-              <div
-                className="font-display metric-value"
-                style={{
-                  fontSize: "3.2rem",
-                  fontWeight: 900,
-                  lineHeight: 1,
-                  marginBottom: "8px",
-                  color:
-                    idx % 2 === 0
-                      ? "var(--accent-yellow)"
-                      : "var(--accent-orange)",
+                  display: "flex",
+                  justifyContent: "space-between",
+                  alignItems: "center",
                 }}
               >
-                {metric.value}
-                {metric.unit && (
-                  <span
-                    className="metric-unit"
-                    style={{
-                      fontSize: "1.2rem",
-                      fontWeight: 700,
-                      marginLeft: "4px",
-                      color: "var(--text-muted)",
-                    }}
-                  >
-                    {metric.unit}
-                  </span>
-                )}
+                <span
+                  className="font-display"
+                  style={{
+                    fontSize: "0.68rem",
+                    fontWeight: 700,
+                    letterSpacing: "0.16em",
+                    color: "var(--accent-sand)",
+                  }}
+                >
+                  {String(idx + 1).padStart(2, "0")}
+                </span>
+                <span
+                  style={{
+                    width: "6px",
+                    height: "6px",
+                    backgroundColor: "var(--border-subtle)",
+                  }}
+                />
               </div>
-              <h3
-                className="metric-label"
-                style={{
-                  fontSize: "1.1rem",
-                  fontWeight: 800,
-                  color: "var(--text-main)",
-                  marginBottom: "8px",
-                }}
-              >
-                {metric.label}
-              </h3>
-              <p
-                className="metric-desc"
-                style={{
-                  fontSize: "0.85rem",
-                  color: "var(--text-muted)",
-                  lineHeight: 1.5,
-                }}
-              >
-                {metric.description}
-              </p>
+
+              <div>
+                <div
+                  className="font-editorial metric-value"
+                  style={{
+                    fontSize: "clamp(2.4rem, 3.6vw, 3.2rem)",
+                    fontWeight: 700,
+                    lineHeight: 1,
+                    marginBottom: "12px",
+                    color: "var(--text-main)",
+                    letterSpacing: "-0.03em",
+                  }}
+                >
+                  {metric.value}
+                  {metric.unit && (
+                    <span
+                      className="metric-unit font-display"
+                      style={{
+                        fontSize: "0.95rem",
+                        fontWeight: 600,
+                        marginLeft: "6px",
+                        color: "var(--accent-sand)",
+                        textTransform: "uppercase",
+                        letterSpacing: "0.08em",
+                      }}
+                    >
+                      {metric.unit}
+                    </span>
+                  )}
+                </div>
+                <h3
+                  className="metric-label font-display"
+                  style={{
+                    fontSize: "0.95rem",
+                    fontWeight: 700,
+                    color: "var(--text-main)",
+                    textTransform: "uppercase",
+                    letterSpacing: "0.04em",
+                    marginBottom: "6px",
+                  }}
+                >
+                  {metric.label}
+                </h3>
+                <p
+                  className="metric-desc"
+                  style={{
+                    fontSize: "0.82rem",
+                    color: "var(--text-muted)",
+                    lineHeight: 1.5,
+                  }}
+                >
+                  {metric.description}
+                </p>
+              </div>
             </div>
           ))}
         </div>
       </div>
+
+      <style>{`
+        .manifesto-layout {
+          display: grid;
+          grid-template-columns: 1.35fr 1fr;
+          gap: 48px;
+          align-items: end;
+        }
+        @media (max-width: 868px) {
+          .manifesto-layout {
+            grid-template-columns: 1fr;
+            gap: 24px;
+          }
+        }
+      `}</style>
     </section>
   );
 };

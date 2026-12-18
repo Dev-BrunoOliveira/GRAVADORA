@@ -1,190 +1,110 @@
 import React from "react";
-import { Play, ShieldCheck, Zap, Video } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 
 interface HeroProps {
   onOpenPortfolio: () => void;
 }
 
-export const Hero: React.FC<HeroProps> = ({
-  onOpenPortfolio,
-}) => {
+export const Hero: React.FC<HeroProps> = ({ onOpenPortfolio }) => {
+  const handleOpenContact = () => {
+    const el = document.getElementById("contato");
+    if (el) el.scrollIntoView({ behavior: "smooth" });
+  };
+
   return (
     <section
+      id="hero-topo"
       style={{
         position: "relative",
-        minHeight: "84vh",
-        paddingTop: "130px",
-        paddingBottom: "60px",
+        minHeight: "100vh",
         display: "flex",
         alignItems: "center",
+        justifyContent: "center",
+        backgroundColor: "var(--bg-primary)",
+        borderBottom: "1px solid var(--border-subtle)",
         overflow: "hidden",
-        background:
-          "radial-gradient(circle at 50% 30%, rgba(255, 199, 0, 0.07) 0%, rgba(255, 69, 0, 0.03) 45%, var(--bg-primary) 85%)",
       }}
     >
+      {/* CRISP FULL-BLEED VIDEO BACKGROUND */}
+      <video
+        src="/run.mp4"
+        autoPlay
+        muted
+        loop
+        playsInline
+        style={{
+          position: "absolute",
+          inset: 0,
+          width: "100%",
+          height: "100%",
+          objectFit: "cover",
+          opacity: 0.82,
+          filter: "contrast(1.06) saturate(1.06)",
+          pointerEvents: "none",
+        }}
+      />
+
+      {/* SUBTLE LEGIBILITY OVERLAY (KEEPS VIDEO SHARP) */}
+      <div
+        style={{
+          position: "absolute",
+          inset: 0,
+          background:
+            "linear-gradient(to bottom, rgba(0, 0, 0, 0.42) 0%, rgba(0, 0, 0, 0.25) 50%, rgba(0, 0, 0, 0.72) 100%)",
+          pointerEvents: "none",
+        }}
+      />
+
+      {/* HERO CENTER CONTENT */}
       <div
         className="container"
-        style={{ position: "relative", zIndex: 10, width: "100%" }}
+        style={{
+          position: "relative",
+          zIndex: 10,
+          width: "100%",
+          paddingTop: "80px",
+          paddingBottom: "40px",
+          textAlign: "center",
+        }}
       >
-        <div
-          style={{ maxWidth: "940px", margin: "0 auto", textAlign: "center" }}
+        <h1
+          className="font-editorial"
+          style={{
+            fontSize: "clamp(2.4rem, 6.8vw, 5.75rem)",
+            fontWeight: 700,
+            lineHeight: 0.95,
+            letterSpacing: "-0.03em",
+            textTransform: "uppercase",
+            color: "var(--text-main)",
+            maxWidth: "1050px",
+            margin: "0 auto 36px auto",
+            textShadow: "0 4px 24px rgba(0, 0, 0, 0.65)",
+          }}
         >
-          {/* MAIN HEADLINE */}
-          <h1
-            className="font-display"
-            style={{
-              fontSize: "clamp(2.4rem, 6vw, 5rem)",
-              fontWeight: 900,
-              lineHeight: 1.08,
-              letterSpacing: "-1px",
-              marginBottom: "24px",
-            }}
-          >
-            Criamos conexões através{" "}
-            <span className="text-gradient-yellow">de Conteúdo</span>
-          </h1>
+          CRIAMOS CONEXÕES
+          <br />
+          ATRAVÉS DE{" "}
+          <span style={{ color: "var(--accent-sand)" }}>CONTEÚDO</span>
+        </h1>
 
-          {/* SUBTITLE */}
-          <p
-            style={{
-              fontSize: "clamp(1rem, 1.8vw, 1.25rem)",
-              color: "var(--text-muted)",
-              maxWidth: "750px",
-              margin: "0 auto 38px auto",
-              fontWeight: 400,
-              lineHeight: 1.6,
-            }}
-          >
-            Somos a{" "}
-            <strong style={{ color: "var(--text-main)" }}>GoudContent</strong> :
-            A combinação perfeita entre velocidade, flexibilidade e audiovisual para elevar sua marca.
-          </p>
-
-          {/* CTA BUTTONS */}
-          <div
-            style={{
-              display: "flex",
-              alignItems: "center",
-              justifyContent: "center",
-              gap: "16px",
-              flexWrap: "wrap",
-              marginBottom: "50px",
-            }}
-          >
-            <button onClick={onOpenPortfolio} className="btn-primary">
-              <Play
-                style={{ width: "18px", height: "18px", fill: "#FFFFFF" }}
-              />
-              Ver Cases
-            </button>
-          </div>
-
-          {/* FLOATING SPECS BADGES */}
-          <div
-            style={{
-              display: "grid",
-              gridTemplateColumns: "repeat(auto-fit, minmax(180px, 1fr))",
-              gap: "14px",
-              padding: "20px",
-              borderRadius: "var(--radius-lg)",
-              background: "var(--bg-card)",
-              backdropFilter: "blur(16px)",
-              border: "1px solid var(--border-subtle)",
-            }}
-          >
-            <div style={specBadgeStyle}>
-              <Zap
-                style={{
-                  width: "20px",
-                  height: "20px",
-                  color: "var(--accent-yellow)",
-                  flexShrink: 0,
-                }}
-              />
-              <div style={{ textAlign: "left" }}>
-                <span
-                  style={{
-                    display: "block",
-                    fontSize: "0.9rem",
-                    fontWeight: 800,
-                  }}
-                >
-                  Real Time 4K 240fps
-                </span>
-                <span
-                  style={{ fontSize: "0.73rem", color: "var(--text-muted)" }}
-                >
-                  Oferecemos uma experiência de transmissão em tempo real para eventos e shows
-                </span>
-              </div>
-            </div>
-
-            <div style={specBadgeStyle}>
-              <Video
-                style={{
-                  width: "20px",
-                  height: "20px",
-                  color: "var(--accent-orange)",
-                  flexShrink: 0,
-                }}
-              />
-              <div style={{ textAlign: "left" }}>
-                <span
-                  style={{
-                    display: "block",
-                    fontSize: "0.9rem",
-                    fontWeight: 800,
-                  }}
-                >
-                  Profissionais qualificados
-                </span>
-                <span
-                  style={{ fontSize: "0.73rem", color: "var(--text-muted)" }}
-                >
-                  Seleção dos melhores profissionais de audiovisual para cada projeto
-                </span>
-              </div>
-            </div>
-
-            <div style={specBadgeStyle}>
-              <ShieldCheck
-                style={{
-                  width: "20px",
-                  height: "20px",
-                  color: "var(--accent-yellow)",
-                  flexShrink: 0,
-                }}
-              />
-              <div style={{ textAlign: "left" }}>
-                <span
-                  style={{
-                    display: "block",
-                    fontSize: "0.9rem",
-                    fontWeight: 800,
-                  }}
-                >
-                  Piloto de Drone FPV
-                </span>
-                <span
-                  style={{ fontSize: "0.73rem", color: "var(--text-muted)" }}
-                >
-                  Captação até 120km/h
-                </span>
-              </div>
-            </div>
-          </div>
+        <div
+          style={{
+            display: "flex",
+            alignItems: "center",
+            justifyContent: "center",
+            gap: "12px",
+            flexWrap: "wrap",
+          }}
+        >
+          <button onClick={onOpenPortfolio} className="btn-primary">
+            Ver Cases
+            <ArrowRight style={{ width: "16px", height: "16px" }} />
+          </button>
+          <button onClick={handleOpenContact} className="btn-secondary" style={{ backgroundColor: "rgba(12, 16, 20, 0.62)" }}>
+            Fale com a gente
+          </button>
         </div>
       </div>
     </section>
   );
-};
-
-const specBadgeStyle: React.CSSProperties = {
-  display: "flex",
-  alignItems: "center",
-  gap: "12px",
-  padding: "12px 14px",
-  borderRadius: "var(--radius-md)",
-  backgroundColor: "var(--bg-surface)",
-  border: "1px solid var(--border-subtle)",
 };

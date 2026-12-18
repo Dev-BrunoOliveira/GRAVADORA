@@ -4,7 +4,8 @@ import { Hero } from './components/Hero';
 import { MetricsMarquee } from './components/MetricsMarquee';
 import { PortfolioShowcase } from './components/PortfolioShowcase';
 import { KineticScrollSection } from './components/KineticScrollSection';
-import { ContactFooter } from './components/ContactFooter';
+import { TeamSection } from './components/TeamSection';
+import { ContactFooter, SiteFooterBar } from './components/ContactFooter';
 import { VideoModal } from './components/VideoModal';
 
 import type { VideoProject } from './types';
@@ -34,17 +35,23 @@ export function App() {
       {/* HERO SECTION */}
       <Hero onOpenPortfolio={handleOpenPortfolio} />
 
-      {/* METRICS & MARQUEE */}
-      <MetricsMarquee />
-
-      {/* PORTFOLIO SHOWCASE SECTION WITH VIDEOS */}
+      {/* CASES SHOWCASE (2-COLUMN EDITORIAL GALLERY) */}
       <PortfolioShowcase onSelectProject={setSelectedProject} />
 
       {/* KINETIC SCROLL SECTION */}
       <KineticScrollSection />
 
-      {/* CONTATO & RODAPÉ */}
+      {/* EQUIPE */}
+      <TeamSection />
+
+      {/* CONTATO */}
       <ContactFooter />
+
+      {/* MANIFESTO & MÉTRICAS */}
+      <MetricsMarquee />
+
+      {/* RODAPÉ FINAL */}
+      <SiteFooterBar />
 
       {/* SHOWREEL VIDEO MODAL */}
       <VideoModal

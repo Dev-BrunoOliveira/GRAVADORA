@@ -1,5 +1,5 @@
 import React, { useRef, useEffect, useState } from "react";
-import { Flame, Zap, Gauge } from "lucide-react";
+import { Gauge } from "lucide-react";
 
 export const KineticScrollSection: React.FC = () => {
   const containerRef = useRef<HTMLDivElement>(null);
@@ -120,12 +120,14 @@ export const KineticScrollSection: React.FC = () => {
 
   return (
     <section
+      id="reel"
       ref={containerRef}
       style={{
         position: "relative",
         height: "240vh",
-        backgroundColor: "#000000",
-        color: "#FFFFFF",
+        backgroundColor: "var(--bg-primary)",
+        color: "var(--text-main)",
+        borderBottom: "1px solid var(--border-subtle)",
       }}
     >
       {/* STICKY FULLSCREEN VIDEO CANVAS */}
@@ -142,7 +144,7 @@ export const KineticScrollSection: React.FC = () => {
           justifyContent: "center",
         }}
       >
-        {/* VIDEO SCRUBBING BG - ABSOLUTE FULLSCREEN */}
+        {/* VIDEO SCRUBBING BG */}
         <video
           ref={videoRef}
           src="/run.mp4"
@@ -157,19 +159,19 @@ export const KineticScrollSection: React.FC = () => {
             width: "100%",
             height: "100%",
             objectFit: "cover",
-            filter: `contrast(${1 + scrollProgress * 0.25}) brightness(${0.9 - scrollProgress * 0.2})`,
-            transform: `scale(${1 + scrollProgress * 0.12})`,
+            filter: `grayscale(25%) contrast(${1 + scrollProgress * 0.25}) brightness(${0.85 - scrollProgress * 0.2})`,
+            transform: `scale(${1 + scrollProgress * 0.1})`,
             transition: "transform 0.1s ease-out",
           }}
         />
 
-        {/* CINEMATIC GRADIENT OVERLAYS */}
+        {/* EDITORIAL VIGNETTE OVERLAY */}
         <div
           style={{
             position: "absolute",
             inset: 0,
             background:
-              "radial-gradient(circle at 50% 50%, rgba(0, 0, 0, 0.3) 0%, rgba(0, 0, 0, 0.85) 90%)",
+              "radial-gradient(circle at 50% 50%, rgba(0, 0, 0, 0.28) 0%, rgba(0, 0, 0, 0.88) 90%)",
             pointerEvents: "none",
           }}
         />
@@ -178,9 +180,9 @@ export const KineticScrollSection: React.FC = () => {
         <div
           style={{
             position: "absolute",
-            top: "16px",
-            left: "16px",
-            right: "16px",
+            top: "86px",
+            left: "24px",
+            right: "24px",
             display: "flex",
             alignItems: "center",
             justifyContent: "space-between",
@@ -194,41 +196,44 @@ export const KineticScrollSection: React.FC = () => {
             <span
               className="animate-rec"
               style={{
-                width: "8px",
-                height: "8px",
+                width: "7px",
+                height: "7px",
                 borderRadius: "50%",
-                backgroundColor: "var(--accent-orange)",
+                backgroundColor: "var(--accent-copper)",
               }}
             />
             <span
               className="font-display"
               style={{
-                fontSize: "0.72rem",
-                fontWeight: 800,
-                letterSpacing: "1px",
-                color: "var(--accent-yellow)",
+                fontSize: "0.7rem",
+                fontWeight: 700,
+                letterSpacing: "0.18em",
+                color: "var(--accent-sand)",
+                textTransform: "uppercase",
               }}
             >
-              SCROLL REEL • RUN.MP4
+              SCROLL REEL · RUN.MP4
             </span>
           </div>
 
-          <div style={{ display: "flex", alignItems: "center", gap: "10px" }}>
+          <div style={{ display: "flex", alignItems: "center", gap: "14px" }}>
             <div
+              className="font-display"
               style={{
                 display: "flex",
                 alignItems: "center",
-                gap: "4px",
-                fontSize: "0.75rem",
-                color: "#FFFFFF",
-                fontWeight: 700,
+                gap: "6px",
+                fontSize: "0.72rem",
+                color: "var(--text-main)",
+                fontWeight: 600,
+                letterSpacing: "0.12em",
               }}
             >
               <Gauge
                 style={{
                   width: "14px",
                   height: "14px",
-                  color: "var(--accent-yellow)",
+                  color: "var(--accent-sand)",
                 }}
               />
               <span>{speedKmh} KM/H</span>
@@ -236,7 +241,7 @@ export const KineticScrollSection: React.FC = () => {
             <div
               style={{
                 fontSize: "0.72rem",
-                color: "var(--text-muted)",
+                color: "var(--accent-sand)",
                 fontFamily: "monospace",
               }}
             >
@@ -245,13 +250,13 @@ export const KineticScrollSection: React.FC = () => {
           </div>
         </div>
 
-        {/* DYNAMIC SCROLL TEXT CONTAINER - CENTERED ABSOLUTE OVERLAY */}
+        {/* DYNAMIC SCROLL TEXT CONTAINER */}
         <div
           style={{
             position: "relative",
             zIndex: 20,
             textAlign: "center",
-            maxWidth: "780px",
+            maxWidth: "820px",
             width: "100%",
             height: "280px",
             padding: "0 20px",
@@ -262,7 +267,7 @@ export const KineticScrollSection: React.FC = () => {
             justifyContent: "center",
           }}
         >
-          {/* STAGE 1: INITIAL SCROLL TEXT */}
+          {/* STAGE 1 */}
           <div
             style={{
               position: "absolute",
@@ -274,44 +279,40 @@ export const KineticScrollSection: React.FC = () => {
               padding: "0 16px",
               boxSizing: "border-box",
               opacity: scrollProgress < 0.35 ? 1 - scrollProgress * 2.8 : 0,
-              transform: `translateY(${-scrollProgress * 60}px)`,
+              transform: `translateY(${-scrollProgress * 50}px)`,
               transition: "opacity 0.2s ease, transform 0.2s ease",
             }}
           >
-            <div
-              className="badge-tag"
-              style={{ marginBottom: "12px", display: "inline-flex" }}
-            >
-              <Flame style={{ width: "14px", height: "14px" }} />
-              Scroll Interativo em Ação
+            <div className="badge-tag" style={{ marginBottom: "16px" }}>
+              01 · Scroll Interativo
             </div>
             <h2
-              className="font-display"
+              className="font-editorial"
               style={{
-                fontSize: "clamp(1.5rem, 5.5vw, 3.2rem)",
-                fontWeight: 900,
-                lineHeight: 1.15,
-                wordBreak: "break-word",
-                overflowWrap: "break-word",
-                marginBottom: "10px",
+                fontSize: "clamp(1.7rem, 5.2vw, 3.6rem)",
+                fontWeight: 700,
+                lineHeight: 0.98,
+                letterSpacing: "-0.03em",
+                textTransform: "uppercase",
+                marginBottom: "14px",
               }}
             >
               DESLIZE PARA{" "}
-              <span className="text-gradient-yellow">CONTROLAR A CENA</span>
+              <span style={{ color: "var(--accent-sand)" }}>CONTROLAR A CENA</span>
             </h2>
             <p
               style={{
-                color: "var(--text-muted)",
-                fontSize: "clamp(0.88rem, 2.8vw, 1.1rem)",
+                color: "var(--text-secondary)",
+                fontSize: "clamp(0.88rem, 2.4vw, 1.05rem)",
                 lineHeight: 1.5,
+                maxWidth: "540px",
               }}
             >
-              O movimento da sua tela controla o tempo e a velocidade da
-              gravação em tempo real.
+              O movimento da sua tela controla o tempo e a velocidade da gravação em tempo real.
             </p>
           </div>
 
-          {/* STAGE 2: MID SCROLL TELEMETRY TEXT */}
+          {/* STAGE 2 */}
           <div
             style={{
               position: "absolute",
@@ -323,45 +324,40 @@ export const KineticScrollSection: React.FC = () => {
               padding: "0 16px",
               boxSizing: "border-box",
               opacity: scrollProgress >= 0.35 && scrollProgress < 0.7 ? 1 : 0,
-              transform: `scale(${scrollProgress >= 0.35 && scrollProgress < 0.7 ? 1 : 0.9})`,
+              transform: `scale(${scrollProgress >= 0.35 && scrollProgress < 0.7 ? 1 : 0.94})`,
               transition: "all 0.3s ease",
             }}
           >
-            <div
-              className="badge-tag badge-orange"
-              style={{ marginBottom: "12px", display: "inline-flex" }}
-            >
-              <Zap style={{ width: "14px", height: "14px" }} />
-              240 FPS High Speed Action
+            <div className="badge-tag" style={{ marginBottom: "16px" }}>
+              02 · 240 FPS High Speed Action
             </div>
             <h2
-              className="font-display"
+              className="font-editorial"
               style={{
-                fontSize: "clamp(1.5rem, 5.5vw, 3.2rem)",
-                fontWeight: 900,
-                lineHeight: 1.15,
-                wordBreak: "break-word",
-                overflowWrap: "break-word",
-                marginBottom: "10px",
+                fontSize: "clamp(1.7rem, 5.2vw, 3.6rem)",
+                fontWeight: 700,
+                lineHeight: 0.98,
+                letterSpacing: "-0.03em",
+                textTransform: "uppercase",
+                marginBottom: "14px",
               }}
             >
               CAPTURA DE{" "}
-              <span className="text-gradient-yellow">ALTO IMPACTO</span>
+              <span style={{ color: "var(--accent-sand)" }}>ALTO IMPACTO</span>
             </h2>
             <p
               style={{
-                color: "#FFFFFF",
-                fontSize: "clamp(0.88rem, 2.8vw, 1.1rem)",
+                color: "var(--text-main)",
+                fontSize: "clamp(0.88rem, 2.4vw, 1.05rem)",
                 lineHeight: 1.5,
-                fontWeight: 600,
+                maxWidth: "540px",
               }}
             >
-              Cada passada, textura e tensão muscular registrada em câmera ultra
-              lenta.
+              Cada passada, textura e tensão muscular registrada em câmera ultra lenta.
             </p>
           </div>
 
-          {/* STAGE 3: FINAL SCROLL CTA TEXT */}
+          {/* STAGE 3 */}
           <div
             style={{
               position: "absolute",
@@ -377,29 +373,32 @@ export const KineticScrollSection: React.FC = () => {
               transition: "all 0.3s ease",
             }}
           >
+            <div className="badge-tag" style={{ marginBottom: "16px" }}>
+              03 · Próxima Produção
+            </div>
             <h2
-              className="font-display"
+              className="font-editorial"
               style={{
-                fontSize: "clamp(1.5rem, 5.5vw, 3.2rem)",
-                fontWeight: 900,
-                lineHeight: 1.15,
-                wordBreak: "break-word",
-                overflowWrap: "break-word",
-                marginBottom: "10px",
+                fontSize: "clamp(1.7rem, 5.2vw, 3.6rem)",
+                fontWeight: 700,
+                lineHeight: 0.98,
+                letterSpacing: "-0.03em",
+                textTransform: "uppercase",
+                marginBottom: "14px",
               }}
             >
               PRONTO PARA{" "}
-              <span className="text-gradient-yellow">GRAVAR SUA MARCA?</span>
+              <span style={{ color: "var(--accent-sand)" }}>GRAVAR SUA MARCA?</span>
             </h2>
             <p
               style={{
-                color: "var(--text-muted)",
-                fontSize: "clamp(0.88rem, 2.8vw, 1.1rem)",
+                color: "var(--text-secondary)",
+                fontSize: "clamp(0.88rem, 2.4vw, 1.05rem)",
                 lineHeight: 1.5,
+                maxWidth: "540px",
               }}
             >
-              Simule o valor do seu investimento abaixo e receba atendimento
-              direto via WhatsApp.
+              Fale diretamente com nossa produção abaixo e tire seu próximo projeto do papel.
             </p>
           </div>
         </div>
@@ -411,8 +410,8 @@ export const KineticScrollSection: React.FC = () => {
             bottom: 0,
             left: 0,
             right: 0,
-            height: "4px",
-            backgroundColor: "rgba(255, 255, 255, 0.1)",
+            height: "2px",
+            backgroundColor: "rgba(239, 239, 239, 0.12)",
             zIndex: 30,
           }}
         >
@@ -420,7 +419,7 @@ export const KineticScrollSection: React.FC = () => {
             style={{
               height: "100%",
               width: `${scrollProgress * 100}%`,
-              backgroundColor: "var(--accent-yellow)",
+              backgroundColor: "var(--accent-sand)",
               transition: "width 0.1s linear",
             }}
           />
