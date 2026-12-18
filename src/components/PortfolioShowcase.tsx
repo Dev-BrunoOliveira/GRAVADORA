@@ -27,14 +27,14 @@ export const PortfolioShowcase: React.FC<PortfolioShowcaseProps> = ({ onSelectPr
     : PORTFOLIO_PROJECTS;
 
   return (
-    <section id="portfolio" style={{ padding: '100px 0', backgroundColor: 'var(--bg-primary)', position: 'relative' }}>
+    <section id="cases" style={{ padding: '100px 0', backgroundColor: 'var(--bg-primary)', position: 'relative' }}>
       <div className="container">
         
         {}
         <div style={{ textAlign: 'center', maxWidth: '720px', margin: '0 auto 50px auto' }}>
           <div className="badge-tag" style={{ marginBottom: '16px' }}>
             <Layers style={{ width: '14px', height: '14px' }} />
-            Portfólio Gravadora GoudContent
+            Cases Gravadora GoudContent
           </div>
           <h2 className="font-display" style={{ fontSize: 'clamp(2rem, 4vw, 3.2rem)', fontWeight: 900, marginBottom: '16px' }}>
             UM POUCO <span className="text-gradient-yellow">DA NOSSA TRAJETÓRIA</span>

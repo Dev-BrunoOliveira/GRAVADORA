@@ -1,13 +1,7 @@
 import React, { useState, useEffect } from 'react';
-import { Sparkles, Menu, X, Sun, Moon } from 'lucide-react';
+import { Menu, X } from 'lucide-react';
 
-interface HeaderProps {
-  onOpenEstimator: () => void;
-  theme: 'dark' | 'light';
-  onToggleTheme: () => void;
-}
-
-export const Header: React.FC<HeaderProps> = ({ onOpenEstimator, theme, onToggleTheme }) => {
+export const Header: React.FC = () => {
   const [scrolled, setScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
@@ -77,60 +71,25 @@ export const Header: React.FC<HeaderProps> = ({ onOpenEstimator, theme, onToggle
 
         {/* DESKTOP NAV */}
         <nav style={{ display: 'flex', alignItems: 'center', gap: '36px' }} className="desktop-only">
-          <a href="#portfolio" style={navLinkStyle}>Portfólio</a>
-          <a href="#orcamento-slider" style={navLinkStyle}>Simular Orçamento</a>
+          <a href="#cases" style={navLinkStyle}>Cases</a>
           <a href="#contato" style={navLinkStyle}>Contato</a>
         </nav>
 
-        {/* HEADER ACTIONS: THEME TOGGLE + CTA */}
-        <div style={{ display: 'flex', alignItems: 'center', gap: '14px' }}>
-          
-          {/* LIGHT / DARK THEME TOGGLE BUTTON */}
-          <button
-            onClick={onToggleTheme}
-            style={{
-              width: '40px',
-              height: '40px',
-              borderRadius: '50%',
-              backgroundColor: 'var(--bg-surface-hover)',
-              border: '1px solid var(--border-subtle)',
-              color: 'var(--text-main)',
-              cursor: 'pointer',
-              display: 'flex',
-              alignItems: 'center',
-              justifyContent: 'center',
-              transition: 'all 0.2s ease'
-            }}
-            title={theme === 'dark' ? 'Ativar Modo Claro' : 'Ativar Modo Escuro'}
-          >
-            {theme === 'dark' ? (
-              <Sun style={{ width: '20px', height: '20px', color: 'var(--accent-yellow)' }} />
-            ) : (
-              <Moon style={{ width: '20px', height: '20px', color: 'var(--accent-yellow)' }} />
-            )}
-          </button>
-
-          <button onClick={onOpenEstimator} className="btn-primary desktop-only" style={{ padding: '10px 22px', fontSize: '0.82rem' }}>
-            <Sparkles style={{ width: '16px', height: '16px' }} />
-            Simular Orçamento
-          </button>
-
-          {/* MOBILE TOGGLE BUTTON */}
-          <button
-            onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-            style={{
-              background: 'none',
-              border: 'none',
-              color: 'var(--text-main)',
-              cursor: 'pointer',
-              display: 'none',
-              padding: '8px'
-            }}
-            className="mobile-toggle"
-          >
-            {mobileMenuOpen ? <X style={{ width: '28px', height: '28px' }} /> : <Menu style={{ width: '28px', height: '28px' }} />}
-          </button>
-        </div>
+        {/* MOBILE TOGGLE BUTTON */}
+        <button
+          onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+          style={{
+            background: 'none',
+            border: 'none',
+            color: 'var(--text-main)',
+            cursor: 'pointer',
+            display: 'none',
+            padding: '8px'
+          }}
+          className="mobile-toggle"
+        >
+          {mobileMenuOpen ? <X style={{ width: '28px', height: '28px' }} /> : <Menu style={{ width: '28px', height: '28px' }} />}
+        </button>
       </div>
 
       {/* MOBILE MENU DROPDOWN */}
@@ -150,14 +109,8 @@ export const Header: React.FC<HeaderProps> = ({ onOpenEstimator, theme, onToggle
             gap: '18px'
           }}
         >
-          <a href="#portfolio" onClick={() => setMobileMenuOpen(false)} style={mobileNavLinkStyle}>Portfólio</a>
-          <a href="#orcamento-slider" onClick={() => setMobileMenuOpen(false)} style={mobileNavLinkStyle}>Simular Orçamento</a>
+          <a href="#cases" onClick={() => setMobileMenuOpen(false)} style={mobileNavLinkStyle}>Cases</a>
           <a href="#contato" onClick={() => setMobileMenuOpen(false)} style={mobileNavLinkStyle}>Contato & WhatsApp</a>
-          
-          <button onClick={() => { setMobileMenuOpen(false); onOpenEstimator(); }} className="btn-primary" style={{ width: '100%', justifyContent: 'center', marginTop: '10px' }}>
-            <Sparkles style={{ width: '16px', height: '16px' }} />
-            Simular Orçamento
-          </button>
         </div>
       )}
 

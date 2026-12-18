@@ -5,10 +5,10 @@ import { X, Camera, Sparkles, CheckCircle2 } from 'lucide-react';
 interface VideoModalProps {
   project: VideoProject | null;
   onClose: () => void;
-  onOpenEstimator: () => void;
+  onOpenContact: () => void;
 }
 
-export const VideoModal: React.FC<VideoModalProps> = ({ project, onClose, onOpenEstimator }) => {
+export const VideoModal: React.FC<VideoModalProps> = ({ project, onClose, onOpenContact }) => {
   if (!project) return null;
 
   const isVertical = project.aspectRatio === '9/16' || project.aspectRatio === 'vertical' || project.orientation === 'vertical';
@@ -157,7 +157,7 @@ export const VideoModal: React.FC<VideoModalProps> = ({ project, onClose, onOpen
           <button
             onClick={() => {
               onClose();
-              onOpenEstimator();
+              onOpenContact();
             }}
             className="btn-primary"
             style={{ width: '100%', justifyContent: 'center', marginTop: '10px', padding: '10px 16px', fontSize: '0.82rem' }}

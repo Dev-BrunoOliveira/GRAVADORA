@@ -1,14 +1,12 @@
 import React from "react";
-import { Play, ArrowRight, ShieldCheck, Zap, Video } from "lucide-react";
+import { Play, ShieldCheck, Zap, Video } from "lucide-react";
 
 interface HeroProps {
   onOpenPortfolio: () => void;
-  onOpenEstimator: () => void;
 }
 
 export const Hero: React.FC<HeroProps> = ({
   onOpenPortfolio,
-  onOpenEstimator,
 }) => {
   return (
     <section
@@ -42,8 +40,8 @@ export const Hero: React.FC<HeroProps> = ({
               marginBottom: "24px",
             }}
           >
-            CRIAMOS CONEXÕES ATRAVÉS{" "}
-            <span className="text-gradient-yellow">DO AUDIOVISUAL</span>
+            Criamos conexões através{" "}
+            <span className="text-gradient-yellow">de Conteúdo</span>
           </h1>
 
           {/* SUBTITLE */}
@@ -77,11 +75,7 @@ export const Hero: React.FC<HeroProps> = ({
               <Play
                 style={{ width: "18px", height: "18px", fill: "#FFFFFF" }}
               />
-              Ver Portfólio
-            </button>
-            <button onClick={onOpenEstimator} className="btn-secondary">
-              Simular Orçamento
-              <ArrowRight style={{ width: "18px", height: "18px" }} />
+              Ver Cases
             </button>
           </div>
 
