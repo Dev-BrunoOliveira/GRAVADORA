@@ -13,14 +13,14 @@
   --bg-surface-hover: #222428;
   --bg-card: rgba(24, 24, 24, 0.92);
 
-  --accent-gold: #e0a048;
-  --accent-copper: #b6482c;
-  --accent-sand: #e0a048;
+  --accent-gold: #ec650b;
+  --accent-copper: #f5a803;
+  --accent-sand: #ec650b;
   --accent-sand-soft: rgba(224, 160, 72, 0.14);
-  --accent-yellow: #e0a048;
+  --accent-yellow: #ec650b;
   --accent-yellow-bright: #efefef;
-  --accent-orange: #b6482c;
-  --accent-amber: #e0a048;
+  --accent-orange: #f55a00;
+  --accent-amber: #ec650b;
 
   --text-main: #efefef;
   --text-muted: #a3a8b0;
@@ -28,7 +28,7 @@
   --text-secondary: #d4d7dc;
 
   --border-subtle: rgba(239, 239, 239, 0.12);
-  --border-active: rgba(224, 160, 72, 0.6);
+  --border-active: #ec650b;
 
   --font-main: "Inter", sans-serif;
   --font-display: "New Order", "new-order", "Space Grotesk", "Plus Jakarta Sans", sans-serif;

@@ -72,7 +72,7 @@ export const TechGear: React.FC = () => {
                     fontWeight: 800,
                     backgroundColor: 'rgba(0, 0, 0, 0.9)',
                     color: 'var(--accent-yellow)',
-                    border: '1px solid rgba(255, 199, 0, 0.5)',
+                    border: '1px solid rgba(243, 126, 17, 0.5)',
                     backdropFilter: 'blur(8px)'
                   }}
                 >

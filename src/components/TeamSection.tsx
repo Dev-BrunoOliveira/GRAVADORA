@@ -132,7 +132,7 @@ export const TeamSection: React.FC = () => {
                     />
                   </svg>
                 </span>{' '}
-                Obrigado Timee 🥰
+                Obrigado Time!
               </p>
 
               <p style={editorialParagraphStyle}>
