@@ -41,7 +41,7 @@ export const TeamSection: React.FC = () => {
     >
       <div className="container">
         <div className="team-editorial-wrap">
-          {/* LEFT: OVERLAPPING EDITORIAL MANIFESTO */}
+          {/* LEFT: EDITORIAL MANIFESTO */}
           <div className="team-editorial-copy">
             <span
               className="font-display"
@@ -75,18 +75,19 @@ export const TeamSection: React.FC = () => {
                 Por trás de cada grande entrega, existe um time de pessoas que faz tudo acontecer. 💛
                 <br />
                 Entre câmeras, ideias, correria e muitos takes, também existem risadas, parceria e aquela energia boa de quem gosta do que faz.
-                  Na Goud, acreditamos que o resultado vai muito além das imagens. Está também na forma como construímos cada projeto, na conexão entre as pessoas e na alegria de fazer parte de tudo isso.
-                {' '}
+                Na Goud, acreditamos que o resultado vai{' '}
                 <span style={{ position: 'relative', display: 'inline-block', whiteSpace: 'nowrap' }}>
+                  muito além das imagens.
                   <svg
                     viewBox="0 0 210 14"
                     fill="none"
                     aria-hidden="true"
+                    preserveAspectRatio="none"
                     style={{
                       position: 'absolute',
                       left: '-2px',
                       bottom: '-6px',
-                      width: '104%',
+                      width: '102%',
                       height: '12px',
                       pointerEvents: 'none',
                     }}
@@ -104,17 +105,20 @@ export const TeamSection: React.FC = () => {
                       strokeLinecap="round"
                     />
                   </svg>
-                </span>
+                </span>{' '}
+                Está também na forma como construímos cada projeto, na conexão entre as pessoas e na alegria de fazer parte de tudo isso.
               </p>
 
               <p style={editorialParagraphStyle}>
                 Porque trabalhar junto também é sobre aproveitar o caminho.{' '}
+                É assim que a gente gosta de{' '}
                 <span style={{ position: 'relative', display: 'inline-block', whiteSpace: 'nowrap' }}>
-                  É assim que a gente gosta de contar histórias.
+                  contar histórias.
                   <svg
                     viewBox="0 0 260 12"
                     fill="none"
                     aria-hidden="true"
+                    preserveAspectRatio="none"
                     style={{
                       position: 'absolute',
                       left: '-2px',
@@ -136,14 +140,14 @@ export const TeamSection: React.FC = () => {
               </p>
 
               <p style={editorialParagraphStyle}>
-                <br />
                 Forjados{' '}
                 <span style={{ position: 'relative', display: 'inline-block', padding: '0 8px', whiteSpace: 'nowrap' }}>
-                  na vida real, levando o melhor para o digital.
+                  na vida real
                   <svg
                     viewBox="0 0 240 68"
                     fill="none"
                     aria-hidden="true"
+                    preserveAspectRatio="none"
                     style={{
                       position: 'absolute',
                       left: '-6px',
@@ -164,6 +168,7 @@ export const TeamSection: React.FC = () => {
                     />
                   </svg>
                 </span>
+                , levando o melhor para o digital.
               </p>
             </div>
           </div>
@@ -220,20 +225,6 @@ export const TeamSection: React.FC = () => {
                 </p>
               </div>
             )}
-
-            {/* LEFT-EDGE LEGIBILITY GRADIENT FOR OVERLAPPING TEXT */}
-            {!videoMissing && (
-              <div
-                className="team-video-vignette"
-                style={{
-                  position: 'absolute',
-                  inset: 0,
-                  background:
-                    'linear-gradient(90deg, rgba(12, 16, 20, 0.78) 0%, rgba(12, 16, 20, 0.34) 36%, rgba(12, 16, 20, 0.06) 72%, rgba(12, 16, 20, 0.25) 100%)',
-                  pointerEvents: 'none',
-                }}
-              />
-            )}
           </div>
         </div>
       </div>
@@ -243,15 +234,16 @@ export const TeamSection: React.FC = () => {
           position: relative;
           display: flex;
           align-items: center;
+          justify-content: space-between;
+          gap: clamp(32px, 5vw, 64px);
           min-height: 760px;
         }
         .team-editorial-copy {
           position: relative;
           z-index: 2;
-          width: 56%;
-          max-width: 690px;
+          flex: 1;
+          min-width: 0;
           padding: 32px 0;
-          pointer-events: none;
         }
         .team-paragraphs {
           display: flex;
@@ -261,8 +253,7 @@ export const TeamSection: React.FC = () => {
         .team-video-stage {
           position: relative;
           z-index: 1;
-          width: 60%;
-          margin-left: -16%;
+          flex: 0 0 46%;
           height: clamp(640px, 82vh, 860px);
           background-color: var(--bg-surface);
           overflow: hidden;
@@ -283,11 +274,8 @@ export const TeamSection: React.FC = () => {
           }
           .team-video-stage {
             width: 100%;
-            margin-left: 0;
+            flex: none;
             height: 520px;
-          }
-          .team-video-vignette {
-            background: linear-gradient(180deg, rgba(12, 16, 20, 0.25) 0%, rgba(12, 16, 20, 0.05) 55%, rgba(12, 16, 20, 0.45) 100%) !important;
           }
         }
       `}</style>
@@ -296,10 +284,9 @@ export const TeamSection: React.FC = () => {
 };
 
 const editorialParagraphStyle: React.CSSProperties = {
-  fontSize: 'clamp(1.45rem, 2.75vw, 2.45rem)',
+  fontSize: 'clamp(1.3rem, 2.2vw, 2.1rem)',
   fontWeight: 700,
-  lineHeight: 1.14,
-  letterSpacing: '-0.025em',
+  lineHeight: 1.2,
+  letterSpacing: '-0.02em',
   color: 'var(--text-main)',
-  textShadow: '0 2px 18px rgba(12, 16, 20, 0.55)',
 };

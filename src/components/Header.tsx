@@ -69,7 +69,7 @@ export const Header: React.FC = () => {
                   width: '6px',
                   height: '6px',
                   borderRadius: '50%',
-                  backgroundColor: 'var(--accent-copper)',
+                  backgroundColor: 'red',
                   display: 'inline-block',
                 }}
                 title="REC ACTIVE"
@@ -85,7 +85,7 @@ export const Header: React.FC = () => {
                 display: 'block',
               }}
             >
-              SP · BR — PRODUTORA AUDIOVISUAL
+              
             </span>
           </div>
         </a>

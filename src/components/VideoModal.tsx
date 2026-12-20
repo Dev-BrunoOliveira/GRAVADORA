@@ -8,13 +8,28 @@ interface VideoModalProps {
   onOpenContact: () => void;
 }
 
+const getVimeoEmbedUrl = (url: string): string | null => {
+  if (!url) return null;
+
+  if (url.includes('player.vimeo.com/video/')) {
+    const separator = url.includes('?') ? '&' : '?';
+    return `${url}${separator}autoplay=1&title=0&byline=0&portrait=0`;
+  }
+
+  const match = url.match(/vimeo\.com\/(?:video\/)?(\d+)(?:\/([a-zA-Z0-9]+))?/);
+  if (match) {
+    const videoId = match[1];
+    const hash = match[2] ? `&h=${match[2]}` : '';
+    return `https://player.vimeo.com/video/${videoId}?autoplay=1&title=0&byline=0&portrait=0${hash}`;
+  }
+
+  return null;
+};
+
 export const VideoModal: React.FC<VideoModalProps> = ({ project, onClose, onOpenContact }) => {
   if (!project) return null;
 
-  const isVertical =
-    project.aspectRatio === '9/16' ||
-    project.aspectRatio === 'vertical' ||
-    project.orientation === 'vertical';
+  const vimeoEmbedUrl = getVimeoEmbedUrl(project.videoUrl);
 
   return (
     <div
@@ -32,24 +47,22 @@ export const VideoModal: React.FC<VideoModalProps> = ({ project, onClose, onOpen
       onClick={onClose}
     >
       <div
-        className={`modal-container ${isVertical ? 'modal-vertical' : 'modal-horizontal'}`}
+        className="modal-container modal-vertical"
         style={{
           position: 'relative',
           width: '100%',
-          maxWidth: isVertical ? '400px' : '940px',
-          maxHeight: '88vh',
+          maxWidth: '780px',
+          maxHeight: '92vh',
           backgroundColor: 'var(--bg-surface)',
           borderRadius: 'var(--radius-sm)',
           border: '1px solid var(--border-active)',
           boxShadow: '0 25px 60px rgba(0, 0, 0, 0.9)',
           overflow: 'hidden',
-          display: isVertical ? 'flex' : 'grid',
-          flexDirection: isVertical ? 'column' : undefined,
-          gridTemplateColumns: isVertical ? undefined : 'minmax(0, 1.45fr) minmax(280px, 1fr)',
+          display: 'grid',
+          gridTemplateColumns: 'minmax(0, 380px) minmax(260px, 1fr)',
         }}
         onClick={(e) => e.stopPropagation()}
       >
-        {/* CLOSE BUTTON */}
         <button
           onClick={onClose}
           style={{
@@ -73,47 +86,59 @@ export const VideoModal: React.FC<VideoModalProps> = ({ project, onClose, onOpen
           <X style={{ width: '16px', height: '16px' }} />
         </button>
 
-        {/* REAL VIDEO PLAYER */}
         <div
           className="modal-video-wrapper"
           style={{
-            backgroundColor: 'var(--bg-primary)',
+            backgroundColor: '#000',
             display: 'flex',
             alignItems: 'center',
             justifyContent: 'center',
             position: 'relative',
-            padding: isVertical ? '14px 14px 0 14px' : '0',
             width: '100%',
-            flexShrink: 0,
+            aspectRatio: '9 / 16',
+            maxHeight: '92vh',
+            margin: '0 auto',
           }}
         >
-          <video
-            src={project.videoUrl}
-            controls
-            autoPlay
-            playsInline
-            style={{
-              width: isVertical ? 'auto' : '100%',
-              maxWidth: '100%',
-              height: 'auto',
-              maxHeight: isVertical ? '40vh' : '54vh',
-              aspectRatio: isVertical ? '9 / 16' : '16 / 9',
-              objectFit: 'contain',
-            }}
-          />
+          {vimeoEmbedUrl ? (
+            <iframe
+              src={vimeoEmbedUrl}
+              title={project.title}
+              allow="autoplay; fullscreen; picture-in-picture; clipboard-write"
+              allowFullScreen
+              style={{
+                width: '100%',
+                height: '100%',
+                border: 'none',
+                display: 'block',
+              }}
+            />
+          ) : (
+            <video
+              src={project.videoUrl}
+              controls
+              autoPlay
+              playsInline
+              style={{
+                width: '100%',
+                height: '100%',
+                aspectRatio: '9 / 16',
+                objectFit: 'cover',
+                display: 'block',
+              }}
+            />
+          )}
         </div>
 
-        {/* FICHA TÉCNICA */}
         <div
           className="modal-details-body"
           style={{
-            padding: isVertical ? '18px 20px 20px' : '28px',
+            padding: '28px',
             overflowY: 'auto',
             display: 'flex',
             flexDirection: 'column',
             justifyContent: 'space-between',
-            borderLeft: isVertical ? 'none' : '1px solid var(--border-subtle)',
-            borderTop: isVertical ? '1px solid var(--border-subtle)' : 'none',
+            borderLeft: '1px solid var(--border-subtle)',
             flex: 1,
           }}
         >
@@ -162,7 +187,6 @@ export const VideoModal: React.FC<VideoModalProps> = ({ project, onClose, onOpen
               {project.description}
             </p>
 
-            {/* GEAR LIST */}
             {project.gearUsed && project.gearUsed.length > 0 && (
               <div style={{ marginBottom: '16px' }}>
                 <h4
@@ -202,7 +226,6 @@ export const VideoModal: React.FC<VideoModalProps> = ({ project, onClose, onOpen
             )}
           </div>
 
-          {/* CTA */}
           <button
             onClick={() => {
               onClose();
@@ -219,19 +242,20 @@ export const VideoModal: React.FC<VideoModalProps> = ({ project, onClose, onOpen
 
       <style>{`
         @media (max-width: 768px) {
-          .modal-container {
-            max-height: 85vh !important;
+          .modal-container.modal-vertical {
+            display: flex !important;
+            flex-direction: column !important;
+            max-width: 420px !important;
+            max-height: 92vh !important;
           }
-          .modal-horizontal {
-            grid-template-columns: 1fr !important;
-          }
-          .modal-horizontal video {
-            max-height: 28vh !important;
-          }
-          .modal-vertical video {
-            max-height: 32vh !important;
+          .modal-video-wrapper {
+            max-height: 55vh !important;
+            width: auto !important;
+            max-width: 100% !important;
           }
           .modal-details-body {
+            border-left: none !important;
+            border-top: 1px solid var(--border-subtle) !important;
             padding: 16px !important;
           }
         }
