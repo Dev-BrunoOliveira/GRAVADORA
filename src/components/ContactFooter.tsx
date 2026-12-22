@@ -104,7 +104,7 @@ export const ContactFooter: React.FC = () => {
                   maxWidth: '460px',
                 }}
               >
-                Fale diretamente com nossa produção para comerciais, coberturas esportivas, eventos ao vivo ou reels de alta conversão.
+                Fale diretamente com nossa produção para comerciais, coberturas esportivas, eventos ao vivo ou stories.
               </p>
 
               <div style={{ borderTop: '1px solid var(--border-subtle)' }}>
