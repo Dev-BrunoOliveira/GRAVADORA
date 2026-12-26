@@ -40,38 +40,38 @@ export const PORTFOLIO_PROJECTS: VideoProject[] = [
   },
   {
     id: 'video-showreel-run-1',
-    title: 'Modo Horizontal',
+    title: 'Corrida Anual das Mulheres',
     client: 'GoudContent Produtora',
     aspectRatio: '16/9', // Formato horizontal (16:9)
-    thumbnailUrl: 'https://images.unsplash.com/photo-1530549387789-4c1017266635?auto=format&fit=crop&w=1200&q=80',
+    thumbnailUrl: 'https://s1.static.brasilescola.uol.com.br/be/2023/01/mulher-asiatica-correndo-com-roupa-e-tenis-na-cor-laranja.jpg',
     videoUrl: '/run.mp4',
-    description: 'Filme institucional capturando a essência de velocidade e movimento.',
+    description: 'Fizemosa cobertura de um evento esportivo, capturando a energia e a emoção da corrida anual das mulheres.',
   },
   {
     id: 'video-showreel-run-2',
-    title: 'Video Horizontal 2',
+    title: 'Nubank',
     client: 'GoudContent Produtora',
     aspectRatio: '16/9', // Formato horizontal (16:9)
-    thumbnailUrl: 'https://images.unsplash.com/photo-1530549387789-4c1017266635?auto=format&fit=crop&w=1200&q=80',
+    thumbnailUrl: 'https://nu.com/media/2023/05/fachada_nubank-1024x576.jpg',
     videoUrl: '/run.mp4',
-    description: 'Filme institucional capturando a essência de velocidade e movimento.',
+    description: 'Desenvolvemos um filme institucional para o Nubank, destacando a inovação e a experiência do cliente.',
   },
   {
     id: 'video-showreel-run-3',
-    title: 'Video Horizontal 3',
+    title: 'Decathlon',
     client: 'GoudContent Produtora',
     aspectRatio: '16/9', // Formato horizontal (16:9)
-    thumbnailUrl: 'https://images.unsplash.com/photo-1530549387789-4c1017266635?auto=format&fit=crop&w=1200&q=80',
+    thumbnailUrl: 'https://i2-prod.rsvplive.ie/article36895461.ece/ALTERNATES/s1200f/0_GettyImages-2250818497.jpg',
     videoUrl: '/run.mp4',
-    description: 'Filme institucional capturando a essência de velocidade e movimento.',
+    description: 'Registramos como é a experiência de compra na Decathlon, mostrando a variedade de produtos e a satisfação dos clientes.',
   },
   {
     id: 'video-showreel-run-4',
-    title: 'Video Horizontal 4',
+    title: 'Banco Inter',
     client: 'GoudContent Produtora',
     aspectRatio: '16/9', // Formato horizontal (16:9)
-    thumbnailUrl: 'https://images.unsplash.com/photo-1530549387789-4c1017266635?auto=format&fit=crop&w=1200&q=80',
+    thumbnailUrl: 'https://forbes.com.br/wp-content/uploads/2021/03/tech-bancointer-300321-divulgacao.jpg',
     videoUrl: '/run.mp4',
-    description: 'Filme institucional capturando a essência de velocidade e movimento.',
+    description: 'Elaboramos um vídeo institucional para o Banco Inter, destacando seus serviços financeiros e a experiência do usuário.',
   }
 ];
