@@ -41,7 +41,7 @@ export const TeamSection: React.FC = () => {
     >
       <div className="container">
         <div className="team-editorial-wrap">
-          {/* LEFT: EDITORIAL MANIFESTO */}
+          {/* LEFT: HARMONIOUS EDITORIAL COPY (NO OVERLAP WITH VIDEO) */}
           <div className="team-editorial-copy">
             <span
               className="font-display"
@@ -54,7 +54,7 @@ export const TeamSection: React.FC = () => {
                 letterSpacing: '0.2em',
                 textTransform: 'uppercase',
                 color: 'var(--accent-gold)',
-                marginBottom: '24px',
+                marginBottom: '20px',
               }}
             >
               <span
@@ -70,76 +70,84 @@ export const TeamSection: React.FC = () => {
               EQUIPE GOUDCONTENT
             </span>
 
-            <div className="team-paragraphs font-editorial">
-              <p style={editorialParagraphStyle}>
-                Por trás de cada grande entrega, existe um time de pessoas que faz tudo acontecer. 💛
-                <br />
+            <h2
+              className="font-editorial"
+              style={{
+                fontSize: 'clamp(1.9rem, 3.2vw, 2.95rem)',
+                fontWeight: 700,
+                lineHeight: 1.08,
+                letterSpacing: '-0.025em',
+                color: 'var(--text-main)',
+                marginBottom: '28px',
+              }}
+            >
+              Por trás de cada grande entrega, existe um time que{' '}
+              <span style={{ color: 'var(--accent-gold)' }}>faz tudo acontecer.</span>
+            </h2>
+
+            <div className="team-story-body">
+              <p style={bodyParagraphStyle}>
                 Entre câmeras, ideias, correria e muitos takes, também existem risadas, parceria e aquela energia boa de quem gosta do que faz.
-                Na Goud, acreditamos que o resultado vai{' '}
-                <span style={{ position: 'relative', display: 'inline-block', whiteSpace: 'nowrap' }}>
-                  muito além das imagens.
-                  <svg
-                    viewBox="0 0 210 14"
-                    fill="none"
-                    aria-hidden="true"
-                    preserveAspectRatio="none"
-                    style={{
-                      position: 'absolute',
-                      left: '-2px',
-                      bottom: '-6px',
-                      width: '102%',
-                      height: '12px',
-                      pointerEvents: 'none',
-                    }}
-                  >
-                    <path
-                      d="M2 5.5C58 2.5 148 2 206 4.5"
-                      stroke="var(--accent-gold)"
-                      strokeWidth="2.2"
-                      strokeLinecap="round"
-                    />
-                    <path
-                      d="M6 11C64 8.5 152 8 202 10"
-                      stroke="var(--accent-copper)"
-                      strokeWidth="1.8"
-                      strokeLinecap="round"
-                    />
-                  </svg>
-                </span>{' '}
-                Está também na forma como construímos cada projeto, na conexão entre as pessoas e na alegria de fazer parte de tudo isso.
               </p>
 
-              <p style={editorialParagraphStyle}>
-                Porque trabalhar junto também é sobre aproveitar o caminho.{' '}
-                É assim que a gente gosta de{' '}
-                <span style={{ position: 'relative', display: 'inline-block', whiteSpace: 'nowrap' }}>
+              <p style={bodyParagraphStyle}>
+                Na Goud, acreditamos que o resultado vai{' '}
+                <strong style={{ color: 'var(--text-main)', fontWeight: 600 }}>
+                  muito além das imagens
+                </strong>
+                . Está também na forma como construímos cada projeto, na conexão entre as pessoas e na alegria de fazer parte de tudo isso.
+              </p>
+
+              <p style={bodyParagraphStyle}>
+                Porque trabalhar junto também é sobre aproveitar o caminho. É assim que a gente gosta de{' '}
+                <span style={{ position: 'relative', display: 'inline-block', color: 'var(--text-main)', fontWeight: 600 }}>
                   contar histórias.
                   <svg
-                    viewBox="0 0 260 12"
+                    viewBox="0 0 210 10"
                     fill="none"
                     aria-hidden="true"
                     preserveAspectRatio="none"
                     style={{
                       position: 'absolute',
-                      left: '-2px',
+                      left: 0,
                       bottom: '-4px',
-                      width: '102%',
-                      height: '10px',
+                      width: '100%',
+                      height: '8px',
                       pointerEvents: 'none',
                     }}
                   >
                     <path
-                      d="M3 7.5C82 3.5 182 3.5 256 6.5"
+                      d="M2 6C65 2.5 148 2.5 208 5.5"
                       stroke="var(--accent-gold)"
-                      strokeWidth="2.2"
+                      strokeWidth="2"
                       strokeLinecap="round"
                     />
                   </svg>
-                </span>{' '}
-                Obrigado Time!
+                </span>
               </p>
+            </div>
 
-              <p style={editorialParagraphStyle}>
+            {/* CLOSING SIGNATURE BLOCK */}
+            <div
+              style={{
+                marginTop: '34px',
+                paddingTop: '26px',
+                borderTop: '1px solid var(--border-subtle)',
+                display: 'flex',
+                flexDirection: 'column',
+                gap: '12px',
+              }}
+            >
+              <p
+                className="font-editorial"
+                style={{
+                  fontSize: 'clamp(1.15rem, 1.8vw, 1.5rem)',
+                  fontWeight: 700,
+                  lineHeight: 1.3,
+                  letterSpacing: '-0.02em',
+                  color: 'var(--text-main)',
+                }}
+              >
                 Forjados{' '}
                 <span style={{ position: 'relative', display: 'inline-block', padding: '0 8px', whiteSpace: 'nowrap' }}>
                   na vida real
@@ -150,10 +158,10 @@ export const TeamSection: React.FC = () => {
                     preserveAspectRatio="none"
                     style={{
                       position: 'absolute',
-                      left: '-6px',
-                      top: '-8px',
-                      width: 'calc(100% + 12px)',
-                      height: 'calc(100% + 16px)',
+                      left: '-4px',
+                      top: '-6px',
+                      width: 'calc(100% + 8px)',
+                      height: 'calc(100% + 12px)',
                       pointerEvents: 'none',
                     }}
                   >
@@ -170,6 +178,17 @@ export const TeamSection: React.FC = () => {
                 </span>
                 , levando o melhor para o digital.
               </p>
+
+              <span
+                className="font-script"
+                style={{
+                  fontSize: '1.85rem',
+                  color: 'var(--accent-copper)',
+                  lineHeight: 1.1,
+                }}
+              >
+                Obrigado, Time! 💛
+              </span>
             </div>
           </div>
 
@@ -204,7 +223,6 @@ export const TeamSection: React.FC = () => {
                   padding: '32px',
                   textAlign: 'center',
                   backgroundColor: 'var(--bg-surface)',
-                  border: '1px solid var(--border-subtle)',
                 }}
               >
                 <span
@@ -231,46 +249,38 @@ export const TeamSection: React.FC = () => {
 
       <style>{`
         .team-editorial-wrap {
-          position: relative;
           display: flex;
           align-items: center;
           justify-content: space-between;
-          gap: clamp(32px, 5vw, 64px);
-          min-height: 760px;
+          gap: clamp(40px, 5vw, 72px);
         }
         .team-editorial-copy {
-          position: relative;
-          z-index: 2;
           flex: 1;
           min-width: 0;
-          padding: 32px 0;
+          max-width: 600px;
         }
-        .team-paragraphs {
+        .team-story-body {
           display: flex;
           flex-direction: column;
-          gap: 32px;
+          gap: 18px;
         }
         .team-video-stage {
           position: relative;
-          z-index: 1;
           flex: 0 0 46%;
-          height: clamp(640px, 82vh, 860px);
+          height: clamp(580px, 78vh, 760px);
           background-color: var(--bg-surface);
+          border: 1px solid var(--border-subtle);
           overflow: hidden;
         }
         @media (max-width: 960px) {
           .team-editorial-wrap {
             flex-direction: column;
-            min-height: auto;
+            align-items: stretch;
             gap: 36px;
           }
           .team-editorial-copy {
             width: 100%;
             max-width: 100%;
-            padding: 0;
-          }
-          .team-paragraphs {
-            gap: 24px;
           }
           .team-video-stage {
             width: 100%;
@@ -283,10 +293,10 @@ export const TeamSection: React.FC = () => {
   );
 };
 
-const editorialParagraphStyle: React.CSSProperties = {
-  fontSize: 'clamp(1.3rem, 2.2vw, 2.1rem)',
-  fontWeight: 700,
-  lineHeight: 1.2,
-  letterSpacing: '-0.02em',
-  color: 'var(--text-main)',
+const bodyParagraphStyle: React.CSSProperties = {
+  fontFamily: 'var(--font-main)',
+  fontSize: 'clamp(0.98rem, 1.2vw, 1.1rem)',
+  fontWeight: 400,
+  lineHeight: 1.7,
+  color: 'var(--text-secondary)',
 };

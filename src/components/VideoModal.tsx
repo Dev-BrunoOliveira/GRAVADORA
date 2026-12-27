@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect } from 'react';
 import type { VideoProject } from '../types';
 import { X, Camera, ArrowRight, CheckCircle2 } from 'lucide-react';
 
@@ -27,7 +27,21 @@ const getVimeoEmbedUrl = (url: string): string | null => {
 };
 
 export const VideoModal: React.FC<VideoModalProps> = ({ project, onClose, onOpenContact }) => {
+  useEffect(() => {
+    if (!project) return;
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') onClose();
+    };
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, [project, onClose]);
+
   if (!project) return null;
+
+  const isVertical =
+    project.aspectRatio === '9/16' ||
+    project.aspectRatio === 'vertical' ||
+    project.orientation === 'vertical';
 
   const vimeoEmbedUrl = getVimeoEmbedUrl(project.videoUrl);
 
@@ -42,29 +56,43 @@ export const VideoModal: React.FC<VideoModalProps> = ({ project, onClose, onOpen
         display: 'flex',
         alignItems: 'center',
         justifyContent: 'center',
-        padding: '16px',
+        padding: isVertical ? '12px' : '16px',
       }}
       onClick={onClose}
     >
       <div
-        className="modal-container modal-vertical"
-        style={{
-          position: 'relative',
-          width: '100%',
-          maxWidth: '780px',
-          maxHeight: '92vh',
-          backgroundColor: 'var(--bg-surface)',
-          borderRadius: 'var(--radius-sm)',
-          border: '1px solid var(--border-active)',
-          boxShadow: '0 25px 60px rgba(0, 0, 0, 0.9)',
-          overflow: 'hidden',
-          display: 'grid',
-          gridTemplateColumns: 'minmax(0, 380px) minmax(260px, 1fr)',
-        }}
+        className={`modal-container ${isVertical ? 'modal-vertical-only' : 'modal-horizontal'}`}
+        style={
+          isVertical
+            ? {
+                position: 'relative',
+                width: 'min(92vw, 440px, calc(88dvh * 9 / 16))',
+                aspectRatio: '9 / 16',
+                backgroundColor: '#000',
+                borderRadius: 'var(--radius-sm)',
+                border: '1px solid var(--border-active)',
+                boxShadow: '0 25px 60px rgba(0, 0, 0, 0.9)',
+                overflow: 'hidden',
+              }
+            : {
+                position: 'relative',
+                width: '100%',
+                maxWidth: '960px',
+                maxHeight: '92dvh',
+                backgroundColor: 'var(--bg-surface)',
+                borderRadius: 'var(--radius-sm)',
+                border: '1px solid var(--border-active)',
+                boxShadow: '0 25px 60px rgba(0, 0, 0, 0.9)',
+                overflow: 'hidden',
+                display: 'flex',
+                flexDirection: 'column',
+              }
+        }
         onClick={(e) => e.stopPropagation()}
       >
         <button
           onClick={onClose}
+          aria-label="Fechar vídeo"
           style={{
             position: 'absolute',
             top: '12px',
@@ -72,7 +100,7 @@ export const VideoModal: React.FC<VideoModalProps> = ({ project, onClose, onOpen
             zIndex: 30,
             width: '36px',
             height: '36px',
-            backgroundColor: 'var(--bg-primary)',
+            backgroundColor: 'rgba(12, 16, 20, 0.85)',
             border: '1px solid var(--border-subtle)',
             color: 'var(--text-main)',
             cursor: 'pointer',
@@ -86,19 +114,29 @@ export const VideoModal: React.FC<VideoModalProps> = ({ project, onClose, onOpen
           <X style={{ width: '16px', height: '16px' }} />
         </button>
 
+        {/* VIDEO WRAPPER */}
         <div
           className="modal-video-wrapper"
-          style={{
-            backgroundColor: '#000',
-            display: 'flex',
-            alignItems: 'center',
-            justifyContent: 'center',
-            position: 'relative',
-            width: '100%',
-            aspectRatio: '9 / 16',
-            maxHeight: '92vh',
-            margin: '0 auto',
-          }}
+          style={
+            isVertical
+              ? {
+                  width: '100%',
+                  height: '100%',
+                  backgroundColor: '#000',
+                }
+              : {
+                  backgroundColor: '#000',
+                  display: 'flex',
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                  position: 'relative',
+                  width: '100%',
+                  aspectRatio: '16 / 9',
+                  maxHeight: '64dvh',
+                  margin: '0 auto',
+                  flexShrink: 0,
+                }
+          }
         >
           {vimeoEmbedUrl ? (
             <iframe
@@ -122,141 +160,150 @@ export const VideoModal: React.FC<VideoModalProps> = ({ project, onClose, onOpen
               style={{
                 width: '100%',
                 height: '100%',
-                aspectRatio: '9 / 16',
-                objectFit: 'cover',
+                objectFit: isVertical ? 'cover' : 'contain',
                 display: 'block',
               }}
             />
           )}
         </div>
 
-        <div
-          className="modal-details-body"
-          style={{
-            padding: '28px',
-            overflowY: 'auto',
-            display: 'flex',
-            flexDirection: 'column',
-            justifyContent: 'space-between',
-            borderLeft: '1px solid var(--border-subtle)',
-            flex: 1,
-          }}
-        >
-          <div>
-            {(project.categoryLabel || project.fps) && (
-              <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '10px' }}>
-                {project.categoryLabel && (
-                  <span className="badge-tag">{project.categoryLabel}</span>
-                )}
-                {project.fps && (
-                  <span className="badge-tag badge-orange">{project.fps}</span>
-                )}
-              </div>
-            )}
-
-            <span
-              className="font-display"
-              style={{
-                fontSize: '0.7rem',
-                fontWeight: 700,
-                textTransform: 'uppercase',
-                letterSpacing: '0.16em',
-                color: 'var(--accent-sand)',
-                display: 'block',
-              }}
-            >
-              {project.client}
-            </span>
-
-            <h3
-              className="font-editorial"
-              style={{
-                fontSize: '1.25rem',
-                fontWeight: 700,
-                color: 'var(--text-main)',
-                lineHeight: 1.15,
-                textTransform: 'uppercase',
-                marginTop: '6px',
-                marginBottom: '10px',
-              }}
-            >
-              {project.title}
-            </h3>
-
-            <p style={{ fontSize: '0.84rem', color: 'var(--text-muted)', lineHeight: 1.55, marginBottom: '16px' }}>
-              {project.description}
-            </p>
-
-            {project.gearUsed && project.gearUsed.length > 0 && (
-              <div style={{ marginBottom: '16px' }}>
-                <h4
-                  className="font-display"
-                  style={{
-                    fontSize: '0.7rem',
-                    textTransform: 'uppercase',
-                    letterSpacing: '0.14em',
-                    color: 'var(--accent-sand)',
-                    marginBottom: '8px',
-                    display: 'flex',
-                    alignItems: 'center',
-                    gap: '6px',
-                  }}
-                >
-                  <Camera style={{ width: '13px', height: '13px' }} />
-                  Equipamentos
-                </h4>
-                <ul style={{ listStyle: 'none', display: 'flex', flexDirection: 'column', gap: '6px' }}>
-                  {project.gearUsed.map((gear, idx) => (
-                    <li
-                      key={idx}
-                      style={{
-                        fontSize: '0.8rem',
-                        color: 'var(--text-main)',
-                        display: 'flex',
-                        alignItems: 'center',
-                        gap: '8px',
-                      }}
-                    >
-                      <CheckCircle2 style={{ width: '13px', height: '13px', color: 'var(--accent-sand)' }} />
-                      {gear}
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            )}
-          </div>
-
-          <button
-            onClick={() => {
-              onClose();
-              onOpenContact();
+        {/* DETAILS BODY (ONLY FOR HORIZONTAL 16:9 VIDEOS) */}
+        {!isVertical && (
+          <div
+            className="modal-details-body modal-details-horizontal"
+            style={{
+              padding: '24px 28px',
+              overflowY: 'auto',
+              display: 'flex',
+              flexDirection: 'row',
+              justifyContent: 'space-between',
+              alignItems: 'center',
+              gap: '28px',
+              borderTop: '1px solid var(--border-subtle)',
+              flex: 1,
             }}
-            className="btn-primary"
-            style={{ width: '100%', marginTop: '12px' }}
           >
-            Quero um Vídeo Deste Nível
-            <ArrowRight style={{ width: '15px', height: '15px' }} />
-          </button>
-        </div>
+            <div style={{ flex: 1, minWidth: 0 }}>
+              {(project.categoryLabel || project.fps) && (
+                <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '10px' }}>
+                  {project.categoryLabel && (
+                    <span className="badge-tag">{project.categoryLabel}</span>
+                  )}
+                  {project.fps && (
+                    <span className="badge-tag badge-orange">{project.fps}</span>
+                  )}
+                </div>
+              )}
+
+              <span
+                className="font-display"
+                style={{
+                  fontSize: '0.7rem',
+                  fontWeight: 700,
+                  textTransform: 'uppercase',
+                  letterSpacing: '0.16em',
+                  color: 'var(--accent-sand)',
+                  display: 'block',
+                }}
+              >
+                {project.client}
+              </span>
+
+              <h3
+                className="font-editorial"
+                style={{
+                  fontSize: '1.25rem',
+                  fontWeight: 700,
+                  color: 'var(--text-main)',
+                  lineHeight: 1.15,
+                  textTransform: 'uppercase',
+                  marginTop: '6px',
+                  marginBottom: '8px',
+                }}
+              >
+                {project.title}
+              </h3>
+
+              <p style={{ fontSize: '0.84rem', color: 'var(--text-muted)', lineHeight: 1.55, marginBottom: project.gearUsed?.length ? '14px' : '0' }}>
+                {project.description}
+              </p>
+
+              {project.gearUsed && project.gearUsed.length > 0 && (
+                <div style={{ marginTop: '12px' }}>
+                  <h4
+                    className="font-display"
+                    style={{
+                      fontSize: '0.7rem',
+                      textTransform: 'uppercase',
+                      letterSpacing: '0.14em',
+                      color: 'var(--accent-sand)',
+                      marginBottom: '8px',
+                      display: 'flex',
+                      alignItems: 'center',
+                      gap: '6px',
+                    }}
+                  >
+                    <Camera style={{ width: '13px', height: '13px' }} />
+                    Equipamentos
+                  </h4>
+                  <ul style={{ listStyle: 'none', display: 'flex', flexDirection: 'column', gap: '6px' }}>
+                    {project.gearUsed.map((gear, idx) => (
+                      <li
+                        key={idx}
+                        style={{
+                          fontSize: '0.8rem',
+                          color: 'var(--text-main)',
+                          display: 'flex',
+                          alignItems: 'center',
+                          gap: '8px',
+                        }}
+                      >
+                        <CheckCircle2 style={{ width: '13px', height: '13px', color: 'var(--accent-sand)' }} />
+                        {gear}
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              )}
+            </div>
+
+            <button
+              onClick={() => {
+                onClose();
+                onOpenContact();
+              }}
+              className="btn-primary"
+              style={{
+                width: 'auto',
+                whiteSpace: 'nowrap',
+                flexShrink: 0,
+              }}
+            >
+              Quero um Vídeo Deste Nível
+              <ArrowRight style={{ width: '15px', height: '15px' }} />
+            </button>
+          </div>
+        )}
       </div>
 
       <style>{`
         @media (max-width: 768px) {
-          .modal-container.modal-vertical {
-            display: flex !important;
-            flex-direction: column !important;
-            max-width: 420px !important;
-            max-height: 92vh !important;
+          .modal-container.modal-horizontal {
+            max-height: 92dvh !important;
           }
-          .modal-video-wrapper {
-            max-height: 55vh !important;
-            width: auto !important;
-            max-width: 100% !important;
+          .modal-horizontal .modal-video-wrapper {
+            max-height: 45dvh !important;
           }
           .modal-details-body {
-            border-left: none !important;
-            border-top: 1px solid var(--border-subtle) !important;
             padding: 16px !important;
+          }
+          .modal-details-horizontal {
+            flex-direction: column !important;
+            align-items: stretch !important;
+            gap: 14px !important;
+          }
+          .modal-details-horizontal .btn-primary {
+            width: 100% !important;
           }
         }
       `}</style>
