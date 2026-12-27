@@ -3,41 +3,42 @@ import type { VideoProject } from '../types';
 export const PORTFOLIO_PROJECTS: VideoProject[] = [
   {
     id: 'video-look-1',
-    title: 'King Leblon',
+    title: 'Decathlon',
     client: 'GoudContent',
     aspectRatio: '9/16', // Formato vertical mobile (9:16)
-    thumbnailUrl: '/LeblonJames.jfif',
+    thumbnailUrl: '/Decathlon.png',
     videoUrl: '/look.MOV',
     description: 'Produção audiovisual mobile em formato vertical (9:16), pronta para exibição.',
     featured: true,
   },
   {
     id: 'video-look-2',
-    title: 'Stephen Curry',
+    title: 'Banco Inter',
     client: 'GoudContent',
     aspectRatio: '9/16', // Formato vertical mobile (9:16)
-    thumbnailUrl: '/Curry.jpg',
+    thumbnailUrl: '/BancoInter.png',
     videoUrl: '/look.MOV',
     description: 'Produção audiovisual mobile em formato vertical (9:16), pronta para exibição.',
   },
    {
     id: 'video-look-3',
-    title: 'Michael Jordan',
+    title: 'Coco Leve',
     client: 'GoudContent',
     aspectRatio: '9/16', // Formato vertical mobile (9:16)
-    thumbnailUrl: '/Jordan.jpg',
+    thumbnailUrl: '/CocoLeve.png',
     videoUrl: '/look.MOV',
     description: 'Produção audiovisual mobile em formato vertical (9:16), pronta para exibição.',
   },
   {
     id: 'video-look-4',
-    title: 'Gui Santos',
+    title: 'Kiprun',
     client: 'GoudContent',
     aspectRatio: '9/16', // Formato vertical mobile (9:16)
-    thumbnailUrl: '/Santos.jpg',
+    thumbnailUrl: '/Kiprun.png',
     videoUrl: '/look.MOV',
     description: 'Produção audiovisual mobile em formato vertical (9:16), pronta para exibição.',
   },
+  
   {
     id: 'video-showreel-run-1',
     title: 'Corrida Anual das Mulheres',
