@@ -59,7 +59,7 @@ export const PortfolioShowcase: React.FC<PortfolioShowcaseProps> = ({ onSelectPr
                 marginBottom: '12px',
               }}
             >
-              Cases Gravadora GoudContent
+              Cases da Produtora GoudContent
             </span>
             <h2
               className="font-editorial"

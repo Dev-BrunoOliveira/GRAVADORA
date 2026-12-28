@@ -41,7 +41,7 @@ export const TECH_GEAR: TechGearItem[] = [
 
 export const AGENCY_METRICS: MetricItem[] = [
   {
-    label: 'Quilômetros Captação',
+    label: 'Quilômetros de Captação',
     value: '150k+',
     unit: 'km',
     description: 'Percorridos em montanhas, pistas e estúdios gravando esportes.'

@@ -46,7 +46,7 @@ export const PORTFOLIO_PROJECTS: VideoProject[] = [
     aspectRatio: '16/9', // Formato horizontal (16:9)
     thumbnailUrl: 'https://s1.static.brasilescola.uol.com.br/be/2023/01/mulher-asiatica-correndo-com-roupa-e-tenis-na-cor-laranja.jpg',
     videoUrl: '/run.mp4',
-    description: 'Fizemosa cobertura de um evento esportivo, capturando a energia e a emoção da corrida anual das mulheres.',
+    description: 'Fizemos a cobertura de um evento esportivo, capturando a energia e a emoção da corrida anual das mulheres.',
   },
   {
     id: 'video-showreel-run-2',
