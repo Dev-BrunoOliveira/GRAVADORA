@@ -17,12 +17,12 @@ export const MetricsMarquee: React.FC = () => {
         <div className="manifesto-layout">
           <div>
             <span
-              className="font-display"
+              className="font-mono"
               style={{
                 display: "block",
-                fontSize: "0.7rem",
-                fontWeight: 700,
-                letterSpacing: "0.2em",
+                fontSize: "0.68rem",
+                fontWeight: 600,
+                letterSpacing: "0.18em",
                 textTransform: "uppercase",
                 color: "var(--accent-sand)",
                 marginBottom: "16px",
@@ -101,10 +101,10 @@ export const MetricsMarquee: React.FC = () => {
                 }}
               >
                 <span
-                  className="font-display"
+                  className="font-mono"
                   style={{
                     fontSize: "0.68rem",
-                    fontWeight: 700,
+                    fontWeight: 600,
                     letterSpacing: "0.16em",
                     color: "var(--accent-sand)",
                   }}
@@ -135,14 +135,14 @@ export const MetricsMarquee: React.FC = () => {
                   {metric.value}
                   {metric.unit && (
                     <span
-                      className="metric-unit font-display"
+                      className="metric-unit font-mono"
                       style={{
-                        fontSize: "0.95rem",
+                        fontSize: "0.85rem",
                         fontWeight: 600,
-                        marginLeft: "6px",
+                        marginLeft: "8px",
                         color: "var(--accent-sand)",
                         textTransform: "uppercase",
-                        letterSpacing: "0.08em",
+                        letterSpacing: "0.1em",
                       }}
                     >
                       {metric.unit}

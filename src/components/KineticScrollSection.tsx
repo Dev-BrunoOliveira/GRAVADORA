@@ -203,13 +203,13 @@ export const KineticScrollSection: React.FC = () => {
               }}
             />
             <span
-              className="font-display"
+              className="font-mono"
               style={{
-                fontSize: "0.7rem",
-                fontWeight: 700,
-                letterSpacing: "0.18em",
-                color: "var(--accent-sand)",
-                textTransform: "uppercase",
+                fontSize: '0.68rem',
+                fontWeight: 600,
+                letterSpacing: '0.16em',
+                color: 'var(--accent-sand)',
+                textTransform: 'uppercase',
               }}
             >
               SCROLL REEL · RUN.MP4
@@ -218,15 +218,15 @@ export const KineticScrollSection: React.FC = () => {
 
           <div style={{ display: "flex", alignItems: "center", gap: "14px" }}>
             <div
-              className="font-display"
+              className="font-mono"
               style={{
                 display: "flex",
                 alignItems: "center",
                 gap: "6px",
-                fontSize: "0.72rem",
+                fontSize: "0.7rem",
                 color: "var(--text-main)",
                 fontWeight: 600,
-                letterSpacing: "0.12em",
+                letterSpacing: "0.1em",
               }}
             >
               <Gauge
@@ -239,10 +239,10 @@ export const KineticScrollSection: React.FC = () => {
               <span>{speedKmh} KM/H</span>
             </div>
             <div
+              className="font-mono"
               style={{
-                fontSize: "0.72rem",
+                fontSize: "0.7rem",
                 color: "var(--accent-sand)",
-                fontFamily: "monospace",
               }}
             >
               F:{Math.floor(scrollProgress * 240)}/240

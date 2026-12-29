@@ -48,12 +48,12 @@ export const PortfolioShowcase: React.FC<PortfolioShowcaseProps> = ({ onSelectPr
         <div className="cases-header-row">
           <div>
             <span
-              className="font-display"
+              className="font-mono"
               style={{
                 display: 'block',
-                fontSize: '0.7rem',
-                fontWeight: 700,
-                letterSpacing: '0.2em',
+                fontSize: '0.68rem',
+                fontWeight: 600,
+                letterSpacing: '0.18em',
                 textTransform: 'uppercase',
                 color: 'var(--accent-sand)',
                 marginBottom: '12px',
@@ -99,9 +99,9 @@ export const PortfolioShowcase: React.FC<PortfolioShowcaseProps> = ({ onSelectPr
         {visibleHorizontal.length > 0 && (
           <div style={{ marginBottom: '72px' }}>
             <h3
-              className="font-display"
+              className="font-mono"
               style={{
-                fontSize: '0.75rem',
+                fontSize: '0.72rem',
                 letterSpacing: '0.18em',
                 textTransform: 'uppercase',
                 color: 'var(--text-muted)',
@@ -164,11 +164,11 @@ export const PortfolioShowcase: React.FC<PortfolioShowcaseProps> = ({ onSelectPr
                     >
                       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
                         <span
-                          className="font-display"
+                          className="font-mono"
                           style={{
-                            fontSize: '0.68rem',
-                            fontWeight: 700,
-                            letterSpacing: '0.16em',
+                            fontSize: '0.66rem',
+                            fontWeight: 600,
+                            letterSpacing: '0.14em',
                             color: 'var(--accent-sand)',
                             backgroundColor: 'rgba(12, 16, 20, 0.84)',
                             padding: '5px 10px',
@@ -245,11 +245,11 @@ export const PortfolioShowcase: React.FC<PortfolioShowcaseProps> = ({ onSelectPr
                       </p>
                     </div>
                     <span
-                      className="font-display"
+                      className="font-mono"
                       style={{
-                        fontSize: '0.7rem',
+                        fontSize: '0.68rem',
                         fontWeight: 600,
-                        letterSpacing: '0.14em',
+                        letterSpacing: '0.12em',
                         textTransform: 'uppercase',
                         color: 'var(--accent-sand)',
                         whiteSpace: 'nowrap',
@@ -268,9 +268,9 @@ export const PortfolioShowcase: React.FC<PortfolioShowcaseProps> = ({ onSelectPr
         {visibleVertical.length > 0 && (
           <div>
             <h3
-              className="font-display"
+              className="font-mono"
               style={{
-                fontSize: '0.75rem',
+                fontSize: '0.72rem',
                 letterSpacing: '0.18em',
                 textTransform: 'uppercase',
                 color: 'var(--text-muted)',
@@ -320,11 +320,11 @@ export const PortfolioShowcase: React.FC<PortfolioShowcaseProps> = ({ onSelectPr
                       >
                         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
                           <span
-                            className="font-display"
+                            className="font-mono"
                             style={{
-                              fontSize: '0.62rem',
-                              fontWeight: 700,
-                              letterSpacing: '0.14em',
+                              fontSize: '0.6rem',
+                              fontWeight: 600,
+                              letterSpacing: '0.12em',
                               color: 'var(--accent-sand)',
                               backgroundColor: 'rgba(12, 16, 20, 0.84)',
                               padding: '4px 8px',
@@ -368,10 +368,10 @@ export const PortfolioShowcase: React.FC<PortfolioShowcaseProps> = ({ onSelectPr
                             {project.title}
                           </h4>
                           <span
-                            className="font-display"
+                            className="font-mono"
                             style={{
-                              fontSize: '0.65rem',
-                              letterSpacing: '0.12em',
+                              fontSize: '0.62rem',
+                              letterSpacing: '0.1em',
                               textTransform: 'uppercase',
                               color: 'var(--accent-sand)',
                             }}

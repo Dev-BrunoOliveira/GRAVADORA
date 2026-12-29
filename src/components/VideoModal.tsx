@@ -196,12 +196,12 @@ export const VideoModal: React.FC<VideoModalProps> = ({ project, onClose, onOpen
               )}
 
               <span
-                className="font-display"
+                className="font-mono"
                 style={{
-                  fontSize: '0.7rem',
-                  fontWeight: 700,
+                  fontSize: '0.68rem',
+                  fontWeight: 600,
                   textTransform: 'uppercase',
-                  letterSpacing: '0.16em',
+                  letterSpacing: '0.14em',
                   color: 'var(--accent-sand)',
                   display: 'block',
                 }}
@@ -231,9 +231,9 @@ export const VideoModal: React.FC<VideoModalProps> = ({ project, onClose, onOpen
               {project.gearUsed && project.gearUsed.length > 0 && (
                 <div style={{ marginTop: '12px' }}>
                   <h4
-                    className="font-display"
+                    className="font-mono"
                     style={{
-                      fontSize: '0.7rem',
+                      fontSize: '0.68rem',
                       textTransform: 'uppercase',
                       letterSpacing: '0.14em',
                       color: 'var(--accent-sand)',

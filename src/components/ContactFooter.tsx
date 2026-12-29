@@ -40,14 +40,14 @@ export const ContactFooter: React.FC = () => {
           }}
         >
           <span
-            className="font-display"
+            className="font-mono"
             style={{
               display: 'inline-flex',
               alignItems: 'center',
               gap: '10px',
-              fontSize: '0.7rem',
-              fontWeight: 700,
-              letterSpacing: '0.18em',
+              fontSize: '0.68rem',
+              fontWeight: 600,
+              letterSpacing: '0.16em',
               textTransform: 'uppercase',
               color: 'var(--accent-sand)',
               marginBottom: '20px',
@@ -193,8 +193,8 @@ export const ContactFooter: React.FC = () => {
                     Contato Rápido
                   </h3>
                   <span
-                    className="font-display"
-                    style={{ fontSize: '0.68rem', letterSpacing: '0.14em', color: 'var(--accent-sand)' }}
+                    className="font-mono"
+                    style={{ fontSize: '0.66rem', letterSpacing: '0.14em', color: 'var(--accent-sand)' }}
                   >
                     BRIEFING
                   </span>
@@ -304,10 +304,10 @@ export const SiteFooterBar: React.FC = () => {
         </div>
 
         <p
-          className="font-display"
+          className="font-mono"
           style={{
-            fontSize: '0.68rem',
-            letterSpacing: '0.16em',
+            fontSize: '0.66rem',
+            letterSpacing: '0.14em',
             textTransform: 'uppercase',
             color: 'var(--text-dim)',
           }}
@@ -352,11 +352,11 @@ const contactRowStyle: React.CSSProperties = {
 };
 
 const contactMetaStyle: React.CSSProperties = {
-  fontSize: '0.7rem',
+  fontSize: '0.68rem',
   color: 'var(--text-dim)',
   textTransform: 'uppercase',
   letterSpacing: '0.14em',
-  fontFamily: 'var(--font-display)',
+  fontFamily: 'var(--font-mono)',
   fontWeight: 600,
 };
 
@@ -368,13 +368,13 @@ const contactValueStyle: React.CSSProperties = {
 
 const inputLabelStyle: React.CSSProperties = {
   display: 'block',
-  fontSize: '0.7rem',
+  fontSize: '0.68rem',
   fontWeight: 600,
   letterSpacing: '0.14em',
   textTransform: 'uppercase',
   color: 'var(--accent-sand)',
   marginBottom: '8px',
-  fontFamily: 'var(--font-display)',
+  fontFamily: 'var(--font-mono)',
 };
 
 const inputStyle: React.CSSProperties = {

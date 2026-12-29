@@ -44,14 +44,14 @@ export const TeamSection: React.FC = () => {
           {/* LEFT: HARMONIOUS EDITORIAL COPY (NO OVERLAP WITH VIDEO) */}
           <div className="team-editorial-copy">
             <span
-              className="font-display"
+              className="font-mono"
               style={{
                 display: 'inline-flex',
                 alignItems: 'center',
                 gap: '10px',
-                fontSize: '0.7rem',
-                fontWeight: 700,
-                letterSpacing: '0.2em',
+                fontSize: '0.68rem',
+                fontWeight: 600,
+                letterSpacing: '0.18em',
                 textTransform: 'uppercase',
                 color: 'var(--accent-gold)',
                 marginBottom: '20px',

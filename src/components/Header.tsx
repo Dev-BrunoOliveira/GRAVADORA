@@ -1,97 +1,89 @@
 import React, { useState, useEffect } from 'react';
 
 export const Header: React.FC = () => {
-  const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
 
   useEffect(() => {
-    const handleScroll = () => {
-      setScrolled(window.scrollY > 20);
-    };
     const handleKeyDown = (e: KeyboardEvent) => {
       if (e.key === 'Escape') setMenuOpen(false);
     };
-    window.addEventListener('scroll', handleScroll);
     window.addEventListener('keydown', handleKeyDown);
     return () => {
-      window.removeEventListener('scroll', handleScroll);
       window.removeEventListener('keydown', handleKeyDown);
     };
   }, []);
 
   return (
     <header
+      className={`site-header${menuOpen ? ' menu-is-open' : ''}`}
       style={{
-        position: 'fixed',
         top: 0,
         left: 0,
         right: 0,
         zIndex: 100,
+        padding: '18px 0',
         transition: 'background-color 0.25s ease, border-color 0.25s ease',
-        padding: '14px 0',
-        backgroundColor: scrolled || menuOpen ? 'rgba(12, 16, 20, 0.94)' : 'rgba(12, 16, 20, 0.58)',
-        backdropFilter: 'blur(14px)',
-        WebkitBackdropFilter: 'blur(14px)',
-        borderBottom: '1px solid var(--border-subtle)',
       }}
     >
       <div className="container" style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '20px' }}>
-        {/* LEFT: BRAND & TECHNICAL META */}
-        <a href="#" onClick={() => setMenuOpen(false)} style={{ display: 'flex', alignItems: 'center', gap: '12px', textDecoration: 'none' }}>
+        {/* LEFT: BRAND */}
+        <a
+          href="#"
+          onClick={() => setMenuOpen(false)}
+          style={{
+            display: 'flex',
+            alignItems: 'center',
+            gap: '12px',
+            textDecoration: 'none',
+            filter: 'drop-shadow(0 2px 10px rgba(0, 0, 0, 0.65))',
+          }}
+        >
           <img
             src="/logo.jpg"
             alt="GoudContent Logo Emblem"
             style={{
-              height: '36px',
-              width: '36px',
+              height: '42px',
+              width: '42px',
               objectFit: 'cover',
               borderRadius: '2px',
-              border: '1px solid var(--border-subtle)',
             }}
           />
-          <div>
-            <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-              <span
-                className="font-display"
-                style={{
-                  fontSize: '0.98rem',
-                  fontWeight: 700,
-                  letterSpacing: '0.1em',
-                  textTransform: 'uppercase',
-                  color: 'var(--text-main)',
-                }}
-              >
-                GOUD<span style={{ color: 'var(--accent-sand)' }}>CONTENT</span>
-              </span>
-              <span
-                className="animate-rec"
-                style={{
-                  width: '6px',
-                  height: '6px',
-                  borderRadius: '50%',
-                  backgroundColor: 'red',
-                  display: 'inline-block',
-                }}
-                title="REC ACTIVE"
-              />
-            </div>
+          <div style={{ display: 'flex', alignItems: 'center', gap: '9px' }}>
             <span
               className="font-display"
               style={{
-                fontSize: '0.62rem',
-                letterSpacing: '0.2em',
+                fontSize: '1.18rem',
+                fontWeight: 700,
+                letterSpacing: '0.1em',
                 textTransform: 'uppercase',
-                color: 'var(--text-dim)',
-                display: 'block',
+                color: 'var(--text-main)',
               }}
             >
-              
+              GOUD<span style={{ color: 'var(--accent-sand)' }}>CONTENT</span>
             </span>
+            <span
+              className="animate-rec"
+              style={{
+                width: '7px',
+                height: '7px',
+                borderRadius: '50%',
+                backgroundColor: 'red',
+                display: 'inline-block',
+              }}
+              title="REC ACTIVE"
+            />
           </div>
         </a>
 
         {/* RIGHT: INSTAGRAM + MENU+ TRIGGER (DESKTOP & MOBILE) */}
-        <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
+        <div
+          style={{
+            display: 'flex',
+            alignItems: 'center',
+            gap: '18px',
+            filter: 'drop-shadow(0 2px 10px rgba(0, 0, 0, 0.65))',
+          }}
+        >
           <a
             href="https://www.instagram.com/goudcontent/"
             target="_blank"
@@ -100,24 +92,22 @@ export const Header: React.FC = () => {
             title="@goudcontent no Instagram"
             className="header-icon-btn"
             style={{
-              width: '34px',
-              height: '34px',
-              border: '1px solid var(--border-subtle)',
               color: 'var(--text-main)',
               display: 'inline-flex',
               alignItems: 'center',
               justifyContent: 'center',
               textDecoration: 'none',
-              transition: 'all 0.2s ease',
+              padding: '4px',
+              transition: 'color 0.2s ease, transform 0.2s ease',
             }}
           >
             <svg
-              width="16"
-              height="16"
+              width="20"
+              height="20"
               viewBox="0 0 24 24"
               fill="none"
               stroke="currentColor"
-              strokeWidth="1.9"
+              strokeWidth="2"
               strokeLinecap="round"
               strokeLinejoin="round"
               aria-hidden="true"
@@ -134,20 +124,18 @@ export const Header: React.FC = () => {
             aria-label={menuOpen ? 'Fechar menu' : 'Abrir menu'}
             className="font-display menu-trigger-btn"
             style={{
-              height: '34px',
-              background: menuOpen ? 'var(--accent-sand)' : 'transparent',
-              border: '1px solid',
-              borderColor: menuOpen ? 'var(--accent-sand)' : 'var(--border-subtle)',
-              color: menuOpen ? '#0c1014' : 'var(--text-main)',
+              background: 'transparent',
+              border: 'none',
+              color: menuOpen ? 'var(--accent-sand)' : 'var(--text-main)',
               cursor: 'pointer',
               display: 'inline-flex',
               alignItems: 'center',
-              padding: '0 16px',
-              fontSize: '0.72rem',
+              padding: '4px 0',
+              fontSize: '0.86rem',
               fontWeight: 700,
               letterSpacing: '0.16em',
               textTransform: 'uppercase',
-              transition: 'all 0.2s ease',
+              transition: 'color 0.2s ease',
             }}
           >
             {menuOpen ? 'FECHAR —' : 'MENU +'}
@@ -163,22 +151,24 @@ export const Header: React.FC = () => {
             top: '100%',
             left: 0,
             right: 0,
-            backgroundColor: 'var(--bg-primary)',
+            backgroundColor: 'rgba(12, 16, 20, 0.96)',
+            backdropFilter: 'blur(14px)',
+            WebkitBackdropFilter: 'blur(14px)',
             borderBottom: '1px solid var(--border-subtle)',
             padding: '24px 0 36px',
           }}
         >
           <div className="container" style={{ display: 'flex', flexDirection: 'column', gap: '4px' }}>
             <a href="#cases" onClick={() => setMenuOpen(false)} className="menu-drawer-link" style={menuLinkStyle}>
-              <span style={{ color: 'var(--accent-sand)', fontSize: '0.78rem', letterSpacing: '0.16em', marginRight: '18px' }}>01</span>
+              <span className="font-mono" style={{ color: 'var(--accent-sand)', fontSize: '0.78rem', letterSpacing: '0.16em', marginRight: '18px' }}>01</span>
               <span>Cases</span>
             </a>
             <a href="#equipe" onClick={() => setMenuOpen(false)} className="menu-drawer-link" style={menuLinkStyle}>
-              <span style={{ color: 'var(--accent-sand)', fontSize: '0.78rem', letterSpacing: '0.16em', marginRight: '18px' }}>02</span>
+              <span className="font-mono" style={{ color: 'var(--accent-sand)', fontSize: '0.78rem', letterSpacing: '0.16em', marginRight: '18px' }}>02</span>
               <span>Equipe</span>
             </a>
             <a href="#contato" onClick={() => setMenuOpen(false)} className="menu-drawer-link" style={menuLinkStyle}>
-              <span style={{ color: 'var(--accent-sand)', fontSize: '0.78rem', letterSpacing: '0.16em', marginRight: '18px' }}>03</span>
+              <span className="font-mono" style={{ color: 'var(--accent-sand)', fontSize: '0.78rem', letterSpacing: '0.16em', marginRight: '18px' }}>03</span>
               <span>Contato</span>
             </a>
 
@@ -197,12 +187,33 @@ export const Header: React.FC = () => {
       )}
 
       <style>{`
+        .site-header {
+          position: absolute;
+          background-color: transparent;
+          border-bottom: 1px solid transparent;
+        }
+        .site-header.menu-is-open {
+          background-color: rgba(12, 16, 20, 0.96);
+          backdrop-filter: blur(14px);
+          -webkit-backdrop-filter: blur(14px);
+          border-bottom: 1px solid var(--border-subtle);
+        }
+        @media (max-width: 768px) {
+          .site-header {
+            position: fixed;
+            padding: 14px 0 !important;
+            background-color: rgba(12, 16, 20, 0.94);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border-bottom: 1px solid var(--border-subtle);
+          }
+        }
         .header-icon-btn:hover {
-          border-color: var(--accent-gold) !important;
           color: var(--accent-gold) !important;
+          transform: translateY(-1px);
         }
         .menu-trigger-btn:hover {
-          border-color: var(--accent-sand) !important;
+          color: var(--accent-sand) !important;
         }
         .menu-drawer-link:hover {
           color: var(--accent-sand) !important;

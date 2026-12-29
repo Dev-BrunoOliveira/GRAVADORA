@@ -48,13 +48,13 @@ export const AGENCY_METRICS: MetricItem[] = [
   },
   {
     label: 'Real Time em eventos',
-    value: '240',
+    value: '120',
     unit: 'fps',
     description: 'Entregamos a melhor experiência de transmissão em tempo real para eventos e shows.'
   },
   {
     label: 'Campanhas Gravadas',
-    value: '140+',
+    value: '60+',
     unit: 'projetos',
     description: 'Para grandes marcas de vestuário e equipamentos esportivos.'
   },
