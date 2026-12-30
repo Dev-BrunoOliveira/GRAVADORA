@@ -90,7 +90,7 @@ export const PortfolioShowcase: React.FC<PortfolioShowcaseProps> = ({ onSelectPr
               Um pouco da nossa trajetória em tela.
             </p>
             <p style={{ color: 'var(--text-muted)', fontSize: '0.92rem', lineHeight: 1.6 }}>
-              Aqui você encontra uma seleção de projetos em formato cinema e conteúdos verticais pensados para mobile.
+              Aqui você encontra uma seleção de projetos os quais tivemos a honra de trabalhar trazendo a nossa identidade.
             </p>
           </div>
         </div>
